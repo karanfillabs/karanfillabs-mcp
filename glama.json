@@ -1,6 +1,4 @@
 {
-  "$schema": "[https://glama.ai/mcp/schemas/server.json](https://glama.ai/mcp/schemas/server.json)",
-  "maintainers": [
-    "karanfillabs"
-  ]
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": ["karanfillabs"]
 }

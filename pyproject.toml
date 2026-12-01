@@ -1,50 +1,34 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "karanfillabs-mcp"
 version = "0.4.0"
-description = "Official 24-Tool MCP Server for Karanfil Labs Cinema, Visual DNA, 3D LUT, E&O Clearance & 24-Language AI Suite — Reverse Storyboard (.fcpxml/.edl), 35mm Authenticity Grader, Optical Flow, Acoustic BPM/Sub-Bass, Blender 3D Light Rigs & Cultural Idiom Graph."
+description = "Official 24-Tool MCP Server for Karanfil Labs Cinema, Visual DNA, 3D LUT, E&O Clearance and 24-Language AI Suite."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 authors = [
     { name = "Karanfil Labs", email = "info@karanfillabs.com" }
 ]
-keywords = [
-    "mcp",
-    "model-context-protocol",
-    "karanfillabs",
-    "cinematography",
-    "color-grading",
-    "lut-generator",
-    "fcpxml",
-    "blender-lighting",
-    "copyright-clearance",
-    "dubbing",
-    "video-search",
-    "clip"
-]
+keywords = ["mcp", "model-context-protocol", "karanfillabs", "cinematography", "lut-generator", "fcpxml", "blender-lighting", "copyright-clearance", "dubbing", "video-search"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
 ]
-dependencies = [
-    "mcp>=1.2.0,<2.0.0",
-    "httpx>=0.27.0",
-]
+dependencies = ["mcp>=1.2.0,<2.0.0", "httpx>=0.27.0"]
 
 [project.urls]
-Homepage = "[https://karanfillabs.com](https://karanfillabs.com)"
-Documentation = "[https://api.karanfillabs.com/docs](https://api.karanfillabs.com/docs)"
-OpenAPI = "[https://karanfillabs.com/openapi.json](https://karanfillabs.com/openapi.json)"
-Repository = "[https://github.com/karanfillabs/karanfillabs-mcp](https://github.com/karanfillabs/karanfillabs-mcp)"
+Homepage = "https://karanfillabs.com"
+Documentation = "https://api.karanfillabs.com/docs"
+OpenAPI = "https://karanfillabs.com/openapi.json"
+Repository = "https://github.com/karanfillabs/karanfillabs-mcp"
 
 [project.scripts]
 karanfillabs-mcp = "karanfillabs_mcp:main"
