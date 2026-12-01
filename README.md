@@ -1,62 +1,25 @@
-# Karanfil Labs — Visual DNA MCP Server
-[![karanfillabs/karanfillabs-mcp MCP server](https://glama.ai/mcp/servers/karanfillabs/karanfillabs-mcp/badges/score.svg)](https://glama.ai/mcp/servers/karanfillabs/karanfillabs-mcp)
-[![Karanfil Labs Visual DNA MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/karanfillabs/karanfillabs-mcp/badges/card.svg)](https://glama.ai/mcp/servers/karanfillabs/karanfillabs-mcp)
-![Karanfil Labs Visual DNA API](https://raw.githubusercontent.com/karanfillabs/visual-dna-quickstart/main/karanfillabs_cover.jpg)
+# Karanfil Labs MCP Server (`karanfillabs-mcp` v0.4.0)
 
-Official **Model Context Protocol (MCP)** server for the **[Karanfil Labs Visual DNA API](https://karanfillabs.com)** — enabling **Claude Desktop**, **Cursor**, **Windsurf**, and any MCP-compatible AI agent to identify movies & TV episodes from video frames or search across **95M+ 768-d visual fingerprints** using plain-language prompts.
+Official **24-Tool Model Context Protocol (MCP)** server for **[Karanfil Labs](https://karanfillabs.com)** — the Cinema, Visual DNA, Color Science, E&O Copyright Clearance, and 24-Language Dialogue AI Platform.
 
-[🇬🇧 English Guide](#-english-guide) • [🇹🇷 Türkçe Kılavuz](#-türkçe-kılavuz) • [🌐 Live Demo & API Key](https://karanfillabs.com) • [📖 Swagger Docs](https://api.karanfillabs.com/docs)
+Connects **Claude Desktop, Cursor, Windsurf, Cline, and any MCP-compatible AI agent** directly to:
+- **95M+ 768-d CLIP visual scene fingerprints**
+- **3.58M+ CIELAB & Phase-2 Cinematography keyframes** (Optical Flow Camera Motion, Acoustic BPM/dBFS/Sub-Bass Envelopes & Spherical 3D Blender/Unreal Lighting Rigs)
+- **24-Language aligned cinema dialogue & Cultural Idiom Transcreation Graph**
+
+> **100% Zero-Copyright Architecture:** All endpoints return pure derived mathematical vectors, timecodes, `.cube` 3D LUTs, `.fcpxml`/`.edl` NLE timelines, Blender `.py` scripts, and compliance certificates. Uploaded images are analyzed strictly in volatile RAM and discarded immediately.
 
 ---
 
-## 🇬🇧 English Guide
+## Quick Start (Claude Desktop / Cursor / Windsurf)
 
-### Available MCP Tools
-1. **`identify_scene_from_image`** — Identify the movie or TV episode (`SxxExx`), release year, `tmdb_id`, and similarity confidence from any local screenshot file path (`PNG`, `JPG`, `WEBP`) or direct image URL (`POST /v1/identify`). Works even on cropped or subtitled frames.
-2. **`search_scenes_by_text`** — Semantic text-to-scene discovery across millions of cinema and TV frames using natural English descriptions like *"rainy neon street car chase"* (`POST /v1/search`).
-3. **`check_visual_dna_status`** — Keyless health check returning live server status and real-time indexed 768-d vector count (`GET /health`).
-4. **`search_cinematography_palette`** *(NEW in v0.2.0)* — Search B2B reference shots by HEX paint color (`#6EB4E1`), `lighting_style` (`low_key`, `chiaroscuro`, `high_key`), `shot_scale` (`close_up`, `wide_shot`), `color_harmony`, and `min_symmetry` (`POST /v1/cinematography/search`).
-5. **`search_dialogue_timestamp`** *(NEW in v0.2.0)* — Find exact movie/series and `HH:MM:SS` scene timestamp from a remembered quote across **24 languages** (`POST /v1/dialogue/search`).
-6. **`match_similar_shot_from_image`** *(NEW in v0.3.0)* — Upload a storyboard sketch, AI frame, or reference photo (path or URL) to match both **768-d CLIP visual composition** and **5-HEX perceptual CIELAB color/lighting DNA** (`POST /v1/cinematography/similar-shot`).
-7. **`analyze_dialogue_phrase_context`** *(NEW in v0.3.0)* — Retrieve surrounding dialogue pause cadence (`prev`/`next` lines), recommended clip cut windows, **24-language aligned parallel timestamps**, and synchronized camera shot scale (`POST /v1/dialogue/phrase-context`).
-8. **`export_nle_editing_timeline`** *(NEW in v0.3.0)* — Assemble frame-accurate **Final Cut Pro / DaVinci Resolve (`FCPXML 1.10`)**, **Premiere Pro (`CMX3600 EDL`)**, **SRT**, or FFmpeg cut-lists from quotes or color filters and save directly to disk (`POST /v1/cinematography/export-nle`).
-9. **`get_film_color_barcode_timeline`** *(NEW in v0.3.0)* — Generate a movie or episode's chronological **MovieBarcode HEX strip**, visual energy & brightness pacing curves, shot-scale ratios, and Kubrick symmetry peak timestamps (`GET /v1/cinematography/timeline/{tmdb_id}`).
+1. Get your free API key (**50 instant test credits**) at **[karanfillabs.com/#portal](https://karanfillabs.com/#portal)** (or try 5 daily guest scans with zero signup on [karanfillabs.com](https://karanfillabs.com)).
+2. Add `karanfillabs-mcp` to your `claude_desktop_config.json` or `.cursor/mcp.json`:
 
-### Privacy & Catalog Note
-* **Volatile RAM Processing:** Submitted image frames are converted into 768-d mathematical vectors strictly in volatile server RAM and discarded immediately — zero full images or copyrighted videos are hosted or written to disk.
-* **Growing Catalog & Thresholds:** While 95M+ frame vectors are online (heavily covering TV series, anime, and feature films), not every movie ever made is indexed yet. True matches from indexed titles typically score **82% – 95%+**; scores below **80%** indicate closest visual similarity when a title is not yet in the index.
-
-### 1. Get Your Free API Key (50 Free Credits)
-Sign up in 15 seconds at **[karanfillabs.com/#portal](https://karanfillabs.com/#portal)** (no credit card required) to receive **50 free API test credits** and your `kl_live_...` key.
-
-### 2. Quick Configuration (Claude Desktop / Cursor / Windsurf)
-
-Requires [`uv`](https://docs.astral.sh/uv/) (`pip install uv` or `brew install uv`). Add the following block to your `claude_desktop_config.json` or `.cursor/mcp.json`:
-
-**Option A — Run directly from GitHub (Works Immediately):**
 ```json
 {
   "mcpServers": {
-    "karanfillabs": {
-      "command": "uvx",
-      "args": [
-        "--from",
-        "git+https://github.com/karanfillabs/karanfillabs-mcp",
-        "karanfillabs-mcp"
-      ],
-      "env": {
-        "KARANFIL_API_KEY": "kl_live_your_api_key_here"
-      }
-    }
-  }
-}
-```
-
-**Option B — Run from PyPI (Once published on PyPI):**
-```json
-{
-  "mcpServers": {
-    "karanfillabs": {
+    "karanfil-labs": {
       "command": "uvx",
       "args": ["karanfillabs-mcp"],
       "env": {
@@ -67,58 +30,49 @@ Requires [`uv`](https://docs.astral.sh/uv/) (`pip install uv` or `brew install u
 }
 ```
 
-### 3. Example Prompts in Claude or Cursor
-* *"Check Karanfil Labs Visual DNA server status and how many vectors are online."*
-* *"Identify the movie or series episode in `/Users/alex/Desktop/frame.jpg` using Karanfil Labs."*
-* *"Search Karanfil Labs for cinema scenes matching 'spaceship approaching a black hole'."*
+Or install via `pip`:
+
+```bash
+pip install -U karanfillabs-mcp
+```
 
 ---
 
-## 🇹🇷 Türkçe Kılavuz
+## Complete 24 MCP Tools Included in `v0.4.0`
 
-**[Karanfil Labs Visual DNA API](https://karanfillabs.com)** için resmi **Model Context Protocol (MCP)** köprü paketi. Tek satır kod yazmadan **Claude Desktop**, **Cursor** ve **Windsurf** içerisinden bilgisayarınızdaki bir film/dizi karesini taratabilir veya **95M+ adet 768 boyutlu görsel parmak izi** arasında sahne araması yapabilirsiniz.
-
-### Sunulan Araçlar (Tools)
-1. **`identify_scene_from_image`** — Bilgisayarınızdaki bir ekran görüntüsü yolundan (`PNG`, `JPG`, `WEBP`) veya doğrudan görsel bağlantısından hangi film/dizi bölümü (`SxxExx`) olduğunu, yılını, `tmdb_id` bilgisini ve güven skorunu döndürür (`POST /v1/identify`).
-2. **`search_scenes_by_text`** — Doğal dil sahne tarifleriyle milyonlarca sinema/dizi karesi içinde anlamsal sahne araması yapar (`POST /v1/search`). Türkçe yazsanız bile yapay zeka asistanınız tarifi otomatik İngilizceye çevirerek sorgular.
-3. **`check_visual_dna_status`** — Anahtar gerektirmeden sunucu sağlık durumunu ve o an aktif olan canlı vektör sayısını döndürür (`GET /health`).
-4. **`search_cinematography_palette`** *(YENİ — v0.2.0)* — Boya rengi (`#6EB4E1`), ışık havası (`low_key`, `high_key`), çekim ölçeği (`close_up`, `wide_shot`) ve renk uyumuna göre film sahnelerini, dakikalarını ve 5'li renk şeritlerini bulur (`POST /v1/cinematography/search`).
-5. **`search_dialogue_timestamp`** *(YENİ — v0.2.0)* — Hatırlanan replik veya sahne konuşmasından **24 dilde** filmin adını ve tam `SS:DD:SN` sahne dakikasını bulur (`POST /v1/dialogue/search`).
-
-### Gizlilik ve Katalog Notu
-* **Anlık RAM İşleme (KVKK / GDPR Uyumlu):** Gönderilen kareler yalnızca geçici sunucu belleğinde (RAM) 768 boyutlu vektöre çevrilip salisesinde silinir; diske ham görsel yazılmaz ve telifli video barındırılmaz.
-* **Büyüyen Katalog ve Skor Eşiği:** Katalogda 95M+ kare vektörü aktif olsa da henüz tarihteki tüm filmler indekslenmemiştir. İndekste bulunan yapımlar genelde **%82 – %95+** bandında eşleşir; **%80** altındaki skorlar aranan yapımın henüz katalogda olmayabileceğini gösterir.
-
-### 1. Ücretsiz API Anahtarı Alın (50 Hediye Kredi)
-**[karanfillabs.com/#portal](https://karanfillabs.com/#portal)** adresinden kredi kartı gerekmeden ücretsiz hesap açarak **50 test kredisi** ve `kl_live_...` anahtarınızı hemen alabilirsiniz.
-
-### 2. Kurulum (Claude Desktop / Cursor)
-`claude_desktop_config.json` veya `.cursor/mcp.json` dosyanıza yukarıdaki **Option A** JSON bloğunu ekleyip `KARANFIL_API_KEY` kısmına kendi `kl_live_...` anahtarınızı yazmanız yeterlidir.
-
-### 3. Örnek Kullanım Komutları
-* *"Karanfil Labs sunucu durumunu ve aktif vektör sayısını kontrol et."*
-* *"Masaüstümdeki `C:\Users\Kullanici\Desktop\sahne.png` karesinin hangi dizi ve bölüm olduğunu Karanfil Labs ile bul."*
-* *"Yağmurlu bir gecede neon ışıklı sokakta geçen araba kovalamacası sahnelerini Karanfil Labs'te ara."*
-
----
-
-## License
-MIT © [Karanfil Labs Yazılım ve Teknoloji A.Ş.](https://karanfillabs.com)
+| # | MCP Tool Name | API Endpoint | Description |
+|---|---|---|---|
+| 1 | `identify_scene_from_image` | `POST /v1/identify` | Identify exact movie/series episode & timestamp from a screenshot or URL. |
+| 2 | `search_scenes_by_text` | `POST /v1/search` | Natural-language 768-d CLIP semantic visual search across 95M+ frames. |
+| 3 | `check_visual_dna_status` | `GET /health` | Check live API health & indexed vector telemetry. |
+| 4 | `get_karanfil_corpus_stats` | `GET /v1/cinematography/stats` | Live cinematography, color & 24-language corpus statistics. |
+| 5 | `search_cinematography_palette` | `POST /v1/cinematography/search` | Search 3.58M+ scenes by 5-HEX CIELAB Delta-E color, harmony, lighting, scale & symmetry. |
+| 6 | `match_similar_shot_from_image` | `POST /v1/cinematography/similar-shot` | Hybrid visual frame + CIELAB color reference shot matcher. |
+| 7 | `get_film_color_barcode_timeline` | `GET /v1/cinematography/timeline/{tmdb_id}` | Chronological MovieBarcode HEX strip & peak symmetry shots. |
+| 8 | `export_nle_editing_timeline` | `POST /v1/cinematography/export-nle` | Export scene lists to `.fcpxml`, CMX3600 `.edl`, or `.srt` (~22 ms). |
+| 9 | `generate_3d_cube_lut` | `POST /v1/cinematography/generate-lut` | Generate 17^3 or 33^3 DaVinci / Premiere / Unreal `.cube` 3D LUTs & ASC-CDL wheels. |
+| 10 | `extract_director_style_fingerprint` | `GET /v1/cinematography/style-fingerprint/{tmdb_id}` | Extract Average Shot Length (ASL), 3-act color arc & Runway/Sora/Veo/Midjourney prompts. |
+| 11 | `grade_shot_35mm_authenticity` | `POST /v1/cinematography/grade-my-shot` | Score any AI/camera frame (0-100) vs 35mm Fincher/Deakins benchmarks + corrective `.cube` LUT. |
+| 12 | `find_graphic_match_cuts` | `POST /v1/cinematography/match-cut` | Cross-topic radial & symmetric Graphic Match-Cut Finder (Moon -> Cup) + `.fcpxml`. |
+| 13 | `script_to_dop_shotlist` | `POST /v1/studio/script-to-shotlist` | Dual-Space Reverse Storyboard: screenplay/ad copy -> DOP shotlist, lenses, 5-HEX & `.fcpxml`. |
+| 14 | `audit_visual_copyright_clearance` | `POST /v1/compliance/visual-similarity-audit` | Pre-release Brand & Ad Visual Copyright / Homage Radar + signed SHA-256 `KL-AUD` E&O dossier. |
+| 15 | `search_optical_flow_camera_motion` | `POST /v1/cinematography/camera-motion` | Search `pan`, `tilt`, `dolly_zoom`, `handheld_shake` & `static_locked` + Runway/Kling vectors. |
+| 16 | `search_acoustic_atmosphere_envelope` | `POST /v1/cinematography/audio-atmosphere` | Search BPM, silence dBFS & 20-85Hz LFE sub-bass impacts + Wwise/FMOD audio cues. |
+| 17 | `search_3d_lighting_direction_rig` | `POST /v1/cinematography/lighting-direction` | Search spherical azimuth/elevation & rim-light + export Blender 4.x `.py` & UE5 Lumen rigs. |
+| 18 | `search_combined_motion_light_atmosphere` | `POST /v1/cinematography/motion-light-search` | Combined multi-telemetry search across camera motion, light angle, audio & HEX color. |
+| 19 | `search_dialogue_timestamp` | `POST /v1/dialogue/search` | Semantic quote-to-timestamp search across 24 languages. |
+| 20 | `analyze_dialogue_phrase_context` | `POST /v1/dialogue/phrase-context` | Dialogue speaking cadence, clip cut window & 24-language aligned tracks. |
+| 21 | `audit_dubbing_lip_sync_fit` | `POST /v1/dialogue/dubbing-fit` | Audit dubbing translation syllable isochrony & CPS mouth-closure fit across 24 languages. |
+| 22 | `get_emotional_tension_arc` | `GET /v1/dialogue/emotional-arc/{tmdb_id}` | Map chronological 0-100 dramatic tension curve, climax peaks & silent suspense corridors. |
+| 23 | `search_24lang_idiom_scene_atlas` | `POST /v1/dialogue/idiom-atlas` | Cross-align dramatic expressions across 24 subtitle languages on real cinema scenes. |
+| 24 | `query_24lang_cultural_idiom_graph` | `POST /v1/dialogue/idiom-graph` | Non-literal cultural idiom equivalents across 24 languages + LLM RLHF/DPO `.jsonl` pairs. |
 
 ---
 
-## 🚀 v0.3.0 — 8 Ticari API Özelliğinin Tamamı (Mevcut `kl_live_...` Anahtarınızla Anında Aktif)
-
-Mevcut **`KARANFIL_API_KEY` (`kl_live_...`)** anahtarınız hiçbir ek işlem gerektirmeden **toplam 8 ticari API uç noktasının tamamını** hem MCP (Claude Desktop / Cursor / Windsurf) üzerinden hem de doğrudan HTTPS/REST üzerinden çalıştırır:
-
-| # | MCP Aracı | REST Uç Noktası | Ne İşe Yarar? |
-| :--- | :--- | :--- | :--- |
-| **1** | `identify_scene_from_image` | `POST /v1/identify` | Ekran görüntüsünden film, dizi bölümü (`SxxExx`), yıl ve TMDB kimliği bulur. |
-| **2** | `search_scenes_by_text` | `POST /v1/search` | İngilizce görsel sahne tarifinden (`rainy neon car chase`) 95M+ kare içinde arama yapar. |
-| **3** | `search_cinematography_palette` | `POST /v1/cinematography/search` | HEX boya kodu, renk uyumu, ışık atmosferi ve kamera ölçeğine göre referans sahne bulur. |
-| **4** | `search_dialogue_timestamp` | `POST /v1/dialogue/search` | 24 dilde hatırlanan replikten filmin adını ve tam `SS:DD:SN` dakikasını bulur. |
-| **5** | `match_similar_shot_from_image` | `POST /v1/cinematography/similar-shot` | Storyboard çizimi veya referans görselden hem 768-d kompozisyonu hem 5'li HEX renk paleti eşleşen sahneleri getirir. |
-| **6** | `analyze_dialogue_phrase_context` | `POST /v1/dialogue/phrase-context` | Önceki/sonraki replik boşluklarını, önerilen klip kesim aralığını ve 24 dilde paralel zaman kodlarını döner. |
-| **7** | `export_nle_editing_timeline` | `POST /v1/cinematography/export-nle` | Premiere Pro, DaVinci Resolve ve Final Cut Pro için hazır `FCPXML 1.10`, `CMX3600 EDL` ve `SRT` kurgu dosyası üretir. |
-| **8** | `get_film_color_barcode_timeline` | `GET /v1/cinematography/timeline/{tmdb_id}` | Yapımın baştan sona kronolojik HEX renk barkodunu, görsel ritim eğrisini ve en simetrik sahnesini çıkarır. |
-
+## Developer Resources
+- **Live Interactive Studio (60 FPS):** [https://karanfillabs.com](https://karanfillabs.com)
+- **Bilingual Swagger Docs (EN / TR):** [https://api.karanfillabs.com/docs](https://api.karanfillabs.com/docs)
+- **OpenAPI 3.1 Spec (v4.0.0):** [https://karanfillabs.com/openapi.json](https://karanfillabs.com/openapi.json)
+- **Postman v2.1 Collection:** [https://karanfillabs.com/postman_collection.json](https://karanfillabs.com/postman_collection.json)
+- **LLM Manifest (`llms.txt`):** [https://karanfillabs.com/llms.txt](https://karanfillabs.com/llms.txt)
+- **License:** MIT © Karanfil Labs

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Official MCP Server for Karanfil Labs Visual DNA API (https://karanfillabs.com)."""
+"""Official MCP Server v0.4.0 for Karanfil Labs 24-Endpoint Cinema, Visual DNA, E&O Compliance & 24-Lang AI Platform (https://karanfillabs.com)."""
 
 import mimetypes
 import os
@@ -659,6 +659,508 @@ def get_film_color_barcode_timeline(
         f"Darkest / Brightest: {dark.get('timecode')} ({dark.get('primary_hex')}) / {bright.get('timecode')} ({bright.get('primary_hex')})",
         f"Chronological MovieBarcode ({data.get('buckets_count')} slices): {barcode_str}",
     ])
+
+# ============================================================================
+# KARANFIL LABS v0.4.0 — CREATIVE STUDIO, E&O COMPLIANCE & PHASE-2 TELEMETRY
+# ============================================================================
+
+def _load_image_bytes_for_mcp(image_source: str) -> tuple[bytes, str, str]:
+    src = (image_source or "").strip()
+    parsed = urlparse(src)
+    if parsed.scheme in ("http", "https"):
+        with httpx.Client(timeout=25.0, follow_redirects=True) as client:
+            r = client.get(src)
+            r.raise_for_status()
+            fname = os.path.basename(parsed.path) or "frame.jpg"
+            ctype = r.headers.get("content-type") or mimetypes.guess_type(fname)[0] or "image/jpeg"
+            return r.content, fname, ctype
+    p = Path(src).expanduser()
+    if not p.is_file():
+        raise FileNotFoundError(f"Image file not found: {src}")
+    ctype = mimetypes.guess_type(p.name)[0] or "image/jpeg"
+    return p.read_bytes(), p.name, ctype
+
+
+@mcp.tool()
+def generate_3d_cube_lut(
+    tmdb_id: int = 0,
+    scene_id: int = 0,
+    color_harmony: str = "teal_orange",
+    lut_size: int = 17,
+    intensity: float = 0.85,
+    save_to_path: str = "",
+) -> str:
+    """Synthesize a DaVinci Resolve / Premiere Pro / Unreal Engine .cube 3D LUT & ASC-CDL color recipe from any movie TMDB ID, scene_id, or color harmony.
+
+    Args:
+        tmdb_id: Optional TMDB ID of an indexed film/series (e.g. 18 for The Fifth Element). Pass 0 to use scene_id or color_harmony.
+        scene_id: Optional specific scene_id from cinematography search.
+        color_harmony: Fallback harmony when tmdb_id/scene_id are 0 (teal_orange, cyberpunk_neon, cool_noir, warm_vintage).
+        lut_size: Lattice cube resolution (17 for standard NLEs, 33 for studio master precision).
+        intensity: Look blend strength from 0.1 to 1.0 (default 0.85).
+        save_to_path: Optional local file path to save the generated .cube file directly on disk.
+    """
+    api_key = _get_api_key()
+    payload: dict = {"lut_size": int(lut_size), "intensity": float(intensity)}
+    if int(scene_id) > 0:
+        payload["scene_id"] = int(scene_id)
+    elif int(tmdb_id) > 0:
+        payload["tmdb_id"] = int(tmdb_id)
+    else:
+        payload["color_harmony"] = color_harmony
+
+    with httpx.Client(timeout=35.0) as client:
+        resp = client.post(f"{API_BASE}/v1/cinematography/generate-lut", headers={"X-API-Key": api_key}, json=payload)
+    if resp.status_code >= 400:
+        return f"API Error ({resp.status_code}): {resp.text}"
+    d = resp.json()
+    cube_txt = d.get("lut_cube_document") or ""
+    gr = d.get("grading_recipe") or {}
+    saved_note = ""
+    if save_to_path.strip() and cube_txt:
+        out_p = Path(save_to_path.strip()).expanduser()
+        out_p.write_text(cube_txt, encoding="utf-8")
+        saved_note = f"\nSaved .cube file to: {out_p}"
+    return (
+        f"Generated 3D LUT: {d.get('filename')} ({d.get('lattice_points')} lattice points | {d.get('latency_ms')} ms)\n"
+        f"Shadow / Midtone / Highlight Anchors: {gr.get('shadow_anchor_hex')} -> {gr.get('midtone_anchor_hex')} -> {gr.get('highlight_anchor_hex')}\n"
+        f"ASC-CDL Wheels: {gr.get('asc_cdl')}{saved_note}\n\n"
+        f"--- .cube Header Preview ---\n" + "\n".join(cube_txt.splitlines()[:18])
+    )
+
+
+@mcp.tool()
+def extract_director_style_fingerprint(
+    tmdb_id: int,
+    media_type: str = "movie",
+    target_ai_model: str = "runway",
+) -> str:
+    """Extract a film's Average Shot Length (ASL editing pace), framing distribution, 3-act color arc & camera-locked AI video prompt.
+
+    Args:
+        tmdb_id: TMDB ID of the movie or TV series (e.g. 18).
+        media_type: 'movie' or 'tv'.
+        target_ai_model: Target AI generator ('runway', 'sora', 'veo', 'kling', or 'midjourney').
+    """
+    api_key = _get_api_key()
+    with httpx.Client(timeout=30.0) as client:
+        resp = client.get(
+            f"{API_BASE}/v1/cinematography/style-fingerprint/{int(tmdb_id)}",
+            headers={"X-API-Key": api_key},
+            params={"media_type": media_type, "target_ai_model": target_ai_model},
+        )
+    if resp.status_code >= 400:
+        return f"API Error ({resp.status_code}): {resp.text}"
+    d = resp.json()
+    pr = d.get("production") or {}
+    ed = d.get("editing_and_rhythm_dna") or {}
+    ai = d.get("ai_cinematography_prompts") or {}
+    return (
+        f"Title: {pr.get('title')} ({pr.get('year')}) | Format: {pr.get('format_standard')}\n"
+        f"Editing ASL: {ed.get('estimated_asl_sec')}s ({ed.get('pacing_classification')}) | Symmetry: {ed.get('mean_symmetry')}\n"
+        f"Signature Palette: {d.get('signature_palette_hex')}\n"
+        f"Master AI Prompt ({target_ai_model}):\n{ai.get('model_ready_prompt')}"
+    )
+
+
+@mcp.tool()
+def audit_dubbing_lip_sync_fit(
+    source_line: str,
+    source_lang: str = "en",
+    target_lang: str = "tr",
+    draft_translation: str = "",
+    slot_duration_sec: float = 0.0,
+) -> str:
+    """Audit 24-language dubbing translation timing (lip-sync isochrony, syllable ratio & CPS speaking speed) against real cinema precedents.
+
+    Args:
+        source_line: Original spoken dialogue line.
+        source_lang: ISO language code of source_line (e.g. 'en').
+        target_lang: Target dubbing ISO language code across 24 languages (e.g. 'tr', 'de', 'es', 'ja').
+        draft_translation: Candidate dubbing line to audit for mouth-closure fit.
+        slot_duration_sec: Optional exact speaking window in seconds (0 = auto-infer).
+    """
+    api_key = _get_api_key()
+    payload: dict = {
+        "source_line": source_line,
+        "source_lang": source_lang,
+        "target_lang": target_lang,
+        "top_k_examples": 5,
+    }
+    if draft_translation.strip():
+        payload["draft_translation"] = draft_translation.strip()
+    if slot_duration_sec > 0.2:
+        payload["slot_duration_sec"] = float(slot_duration_sec)
+
+    with httpx.Client(timeout=30.0) as client:
+        resp = client.post(f"{API_BASE}/v1/dialogue/dubbing-fit", headers={"X-API-Key": api_key}, json=payload)
+    if resp.status_code >= 400:
+        return f"API Error ({resp.status_code}): {resp.text}"
+    d = resp.json()
+    env = d.get("isochrony_envelope") or {}
+    aud = d.get("draft_lip_sync_audit") or {}
+    return (
+        f"Slot Window: {env.get('target_slot_duration_sec')}s | Recommended Target Chars: {env.get('recommended_target_char_budget')} (Max {env.get('max_rush_char_ceiling')})\n"
+        f"Lip-Sync Verdict: {aud.get('lip_sync_verdict', 'ENVELOPE_ONLY')}\n"
+        f"Director Note: {aud.get('dubbing_director_note', 'Provide draft_translation to audit exact CPS & syllable fit.')}"
+    )
+
+
+@mcp.tool()
+def get_emotional_tension_arc(
+    tmdb_id: int,
+    media_type: str = "movie",
+    segments: int = 16,
+) -> str:
+    """Compute chronological 0-100 dramatic tension curve, top 3 climax windows & pure visual silence corridors for an indexed movie or series."""
+    api_key = _get_api_key()
+    with httpx.Client(timeout=30.0) as client:
+        resp = client.get(
+            f"{API_BASE}/v1/dialogue/emotional-arc/{int(tmdb_id)}",
+            headers={"X-API-Key": api_key},
+            params={"media_type": media_type, "segments": max(6, min(40, int(segments)))},
+        )
+    if resp.status_code >= 400:
+        return f"API Error ({resp.status_code}): {resp.text}"
+    d = resp.json()
+    pr = d.get("production") or {}
+    peaks = [f"{p['start_tc']}->{p['end_tc']} ({p['tension_score_100']}/100, {p['beat_classification']})" for p in (d.get("top_climax_windows") or [])]
+    return (
+        f"Title: {pr.get('title')} ({pr.get('year')}) | Span: {pr.get('analyzed_span_tc')}\n"
+        f"Top Climax Windows: {' | '.join(peaks)}\n"
+        f"Pure Visual Silence Corridors: {len(d.get('pure_visual_silence_corridors') or [])} detected"
+    )
+
+
+@mcp.tool()
+def script_to_dop_shotlist(
+    script_text: str,
+    aspect_ratio: str = "2.39:1",
+    pacing_style: str = "cinematic",
+    max_beats: int = 8,
+    save_fcpxml_path: str = "",
+) -> str:
+    """Reverse Storyboard: convert screenplay or commercial copy into a cinema-grounded DOP shotlist (camera scale, lens, lighting, 5-HEX palette) + FCPXML/EDL.
+
+    Args:
+        script_text: Multi-beat screenplay excerpt or commercial treatment (in any of 24 languages).
+        aspect_ratio: '2.39:1', '1.85:1', or '16:9'.
+        pacing_style: 'dynamic', 'cinematic', or 'contemplative'.
+        max_beats: Maximum beats to synthesize (1 to 16).
+        save_fcpxml_path: Optional local file path to write the ready-to-import .fcpxml timeline.
+    """
+    api_key = _get_api_key()
+    with httpx.Client(timeout=45.0) as client:
+        resp = client.post(
+            f"{API_BASE}/v1/studio/script-to-shotlist",
+            headers={"X-API-Key": api_key},
+            json={
+                "script_text": script_text,
+                "aspect_ratio": aspect_ratio,
+                "pacing_style": pacing_style,
+                "max_beats": max(1, min(16, int(max_beats))),
+                "include_fcpxml": True,
+            },
+        )
+    if resp.status_code >= 400:
+        return f"API Error ({resp.status_code}): {resp.text}"
+    d = resp.json()
+    sm = d.get("shotlist_summary") or {}
+    lines = [
+        f"DOP Shotlist ({sm.get('total_beats')} beats | {sm.get('estimated_sequence_duration_sec')}s | {sm.get('aspect_ratio')}):",
+    ]
+    for b in d.get("dop_shotlist") or []:
+        lines.append(
+            f"  Shot #{b['beat_number']} [{b['timeline_in_tc']}->{b['timeline_out_tc']}]: "
+            f"{b['recommended_shot_scale']} | {b['recommended_lens']} | {b['recommended_lighting']} | Palette {b['recommended_palette_hex']}"
+        )
+    if save_fcpxml_path.strip() and d.get("fcpxml_v1_9_template"):
+        out_p = Path(save_fcpxml_path.strip()).expanduser()
+        out_p.write_text(d["fcpxml_v1_9_template"], encoding="utf-8")
+        lines.append(f"Saved FCPXML v1.9 timeline to: {out_p}")
+    return "\n".join(lines)
+
+
+@mcp.tool()
+def grade_shot_35mm_authenticity(
+    image_source: str,
+    target_style: str = "fincher_noir",
+    save_corrective_lut_path: str = "",
+) -> str:
+    """Audit any AI-generated frame or camera still for 35mm Cinematic Authenticity (0-100), AI cliché flags, Fincher/Deakins HEX fixes & corrective .cube LUT.
+
+    Args:
+        image_source: Local image file path or http/https image URL.
+        target_style: 'fincher_noir', 'deakins_natural', 'villeneuve_anamorphic', 'wong_kar_wai_neon', or 'auto'.
+        save_corrective_lut_path: Optional file path to save the corrective 17^3 .cube LUT.
+    """
+    api_key = _get_api_key()
+    raw_b, fname, ctype = _load_image_bytes_for_mcp(image_source)
+    with httpx.Client(timeout=40.0) as client:
+        resp = client.post(
+            f"{API_BASE}/v1/cinematography/grade-my-shot",
+            headers={"X-API-Key": api_key},
+            files={"file": (fname, raw_b, ctype)},
+            data={"target_style": target_style, "include_corrective_lut": "true"},
+        )
+    if resp.status_code >= 400:
+        return f"API Error ({resp.status_code}): {resp.text}"
+    d = resp.json()
+    tel = d.get("uploaded_frame_telemetry") or {}
+    lut_obj = d.get("corrective_3d_lut") or {}
+    saved = ""
+    if save_corrective_lut_path.strip() and lut_obj.get("lut_cube_document"):
+        out_p = Path(save_corrective_lut_path.strip()).expanduser()
+        out_p.write_text(lut_obj["lut_cube_document"], encoding="utf-8")
+        saved = f"\nSaved corrective 35mm .cube LUT to: {out_p}"
+    notes = "\n".join(f"  - {n}" for n in (d.get("colorist_35mm_prescription") or []))
+    return (
+        f"35mm Cinematic Authenticity Score: {d.get('cinematic_authenticity_score_100')}/100 | Cliché Index: {d.get('cliche_and_plasticity_score_100')}/100\n"
+        f"Detected Cliché Flags: {tel.get('detected_cliche_flags')}\n"
+        f"Colorist Prescription:\n{notes}{saved}"
+    )
+
+
+@mcp.tool()
+def audit_visual_copyright_clearance(
+    image_source: str,
+    brand_or_project: str = "Commercial_Clearance_Audit",
+    top_k: int = 5,
+) -> str:
+    """Run a zero-retention RAM Visual Copyright / Substantial Similarity E&O Clearance Audit on a storyboard, ad frame, or AI visual."""
+    api_key = _get_api_key()
+    raw_b, fname, ctype = _load_image_bytes_for_mcp(image_source)
+    with httpx.Client(timeout=40.0) as client:
+        resp = client.post(
+            f"{API_BASE}/v1/compliance/visual-similarity-audit",
+            headers={"X-API-Key": api_key},
+            files={"file": (fname, raw_b, ctype)},
+            data={"brand_or_project": brand_or_project, "top_k": str(max(1, min(12, int(top_k))))},
+        )
+    if resp.status_code >= 400:
+        return f"API Error ({resp.status_code}): {resp.text}"
+    d = resp.json()
+    c = d.get("compliance_certificate") or {}
+    matches = [
+        f"  - [{m['composite_resemblance_pct']}% | {m['clearance_flag']}] {m['title']} @ {m['matched_timecode']} {m.get('dna_axis_breakdown')}"
+        for m in (d.get("closest_cinema_matches") or [])
+    ]
+    return (
+        f"Certificate: {c.get('audit_certificate_id')} | Verdict: {c.get('overall_clearance_verdict')} (Peak: {c.get('highest_resemblance_pct')}%)\n"
+        f"Executive Alert: {c.get('headline_alert_en')}\n"
+        f"Top Cinema Overlaps:\n" + "\n".join(matches)
+    )
+
+
+@mcp.tool()
+def find_graphic_match_cuts(
+    image_source: str = "",
+    anchor_hex: str = "#1B425E",
+    shot_scale: str = "close_up",
+    min_symmetry: float = 0.65,
+    top_k: int = 5,
+) -> str:
+    """Find cross-topic Graphic Match-Cut transitions (e.g. full moon -> coffee cup / eye) sharing radial circularity, mirror symmetry & color axis."""
+    import base64 as _b64
+
+    api_key = _get_api_key()
+    payload: dict = {"top_k": max(1, min(15, int(top_k))), "transition_mode": "graphic_lock"}
+    if image_source.strip():
+        raw_b, _, ctype = _load_image_bytes_for_mcp(image_source)
+        payload["image_b64"] = f"data:{ctype};base64," + _b64.b64encode(raw_b).decode("ascii")
+    else:
+        payload["anchor_hex"] = anchor_hex
+        payload["shot_scale"] = shot_scale
+        payload["min_symmetry"] = float(min_symmetry)
+
+    with httpx.Client(timeout=35.0) as client:
+        resp = client.post(f"{API_BASE}/v1/cinematography/match-cut", headers={"X-API-Key": api_key}, json=payload)
+    if resp.status_code >= 400:
+        return f"API Error ({resp.status_code}): {resp.text}"
+    d = resp.json()
+    rows = [
+        f"  - [{m['match_cut_score_100']}/100 | Geom {m.get('geometry_symmetry_lock_pct')}%] {m['title']} ({m.get('year')}) @ {m['exact_frame_timecode']} ({m['shot_scale']})"
+        for m in (d.get("match_cut_candidates") or [])
+    ]
+    return f"Anchor Geometry: {d.get('anchor_reference')}\nMatch-Cut Candidates:\n" + "\n".join(rows)
+
+
+@mcp.tool()
+def search_optical_flow_camera_motion(
+    motion_type: str = "dolly_zoom",
+    min_velocity: float = 0.0,
+    max_velocity: float = 5.0,
+    shot_scale: str = "",
+    top_k: int = 6,
+) -> str:
+    """Search 3.58M+ scenes by Phase-2 Optical Flow Camera Motion DNA (pan, tilt, dolly_zoom, handheld_shake, tracking_dolly, static_locked) + AI camera vectors."""
+    api_key = _get_api_key()
+    body: dict = {
+        "motion_type": motion_type,
+        "min_velocity": float(min_velocity),
+        "max_velocity": float(max_velocity),
+        "top_k": max(1, min(20, int(top_k))),
+    }
+    if shot_scale.strip():
+        body["shot_scale"] = shot_scale.strip()
+    with httpx.Client(timeout=25.0) as client:
+        resp = client.post(f"{API_BASE}/v1/cinematography/camera-motion", headers={"X-API-Key": api_key}, json=body)
+    if resp.status_code >= 400:
+        return f"API Error ({resp.status_code}): {resp.text}"
+    d = resp.json()
+    rows = [
+        f"  - {s['title']} ({s.get('year')}) @ {s['keyframe_tc']} -> {s['optical_flow_dna']} | Runway: {s['ai_video_conditioning']['runway_gen3_camera_control']}"
+        for s in (d.get("scenes") or [])
+    ]
+    return f"Camera Motion Matches ({d.get('matches_count')}):\n" + "\n".join(rows)
+
+
+@mcp.tool()
+def search_acoustic_atmosphere_envelope(
+    atmosphere_profile: str = "sub_bass_explosion",
+    min_bpm: float = 0.0,
+    max_bpm: float = 240.0,
+    min_sub_bass: float = 0.0,
+    top_k: int = 6,
+) -> str:
+    """Search 3.58M+ scenes by Phase-2 Acoustic & Music Envelope (sub_bass_explosion, whisper_intimate, dead_silence_tension, percussive_action_pulse, orchestral_score_swell, ambient_drone)."""
+    api_key = _get_api_key()
+    body = {
+        "atmosphere_profile": atmosphere_profile,
+        "min_bpm": float(min_bpm),
+        "max_bpm": float(max_bpm),
+        "min_sub_bass": float(min_sub_bass),
+        "top_k": max(1, min(20, int(top_k))),
+    }
+    with httpx.Client(timeout=25.0) as client:
+        resp = client.post(f"{API_BASE}/v1/cinematography/audio-atmosphere", headers={"X-API-Key": api_key}, json=body)
+    if resp.status_code >= 400:
+        return f"API Error ({resp.status_code}): {resp.text}"
+    d = resp.json()
+    rows = [
+        f"  - {s['title']} ({s.get('year')}) @ {s['timecode']} -> {s['acoustic_envelope_dna']}"
+        for s in (d.get("scenes") or [])
+    ]
+    return f"Acoustic Envelope Matches ({d.get('matches_count')}):\n" + "\n".join(rows)
+
+
+@mcp.tool()
+def search_3d_lighting_direction_rig(
+    key_light_angle: str = "rim_backlight",
+    min_rim_light: float = 0.0,
+    min_key_to_fill_ratio: float = 1.0,
+    top_k: int = 4,
+    save_blender_rig_path: str = "",
+) -> str:
+    """Search 3.58M+ scenes by Phase-2 3D Lighting Angle (rim_backlight, side_split_right, side_split_left, rembrandt_45, top_overhead, frontal_butterfly) + generate Blender bpy & Unreal Lumen rigs."""
+    api_key = _get_api_key()
+    body = {
+        "key_light_angle": key_light_angle,
+        "min_rim_light": float(min_rim_light),
+        "min_key_to_fill_ratio": float(min_key_to_fill_ratio),
+        "include_blender_script": True,
+        "top_k": max(1, min(15, int(top_k))),
+    }
+    with httpx.Client(timeout=25.0) as client:
+        resp = client.post(f"{API_BASE}/v1/cinematography/lighting-direction", headers={"X-API-Key": api_key}, json=body)
+    if resp.status_code >= 400:
+        return f"API Error ({resp.status_code}): {resp.text}"
+    d = resp.json()
+    scenes = d.get("scenes") or []
+    saved = ""
+    if save_blender_rig_path.strip() and scenes and scenes[0].get("blender_bpy_rig_script"):
+        out_p = Path(save_blender_rig_path.strip()).expanduser()
+        out_p.write_text(scenes[0]["blender_bpy_rig_script"], encoding="utf-8")
+        saved = f"\nSaved Blender 4.x Python 3D rig to: {out_p}"
+    rows = [
+        f"  - {s['title']} ({s.get('year')}) @ {s['timecode']} -> {s['lighting_geometry_dna']}"
+        for s in scenes
+    ]
+    return f"3D Lighting Matches ({d.get('matches_count')}):\n" + "\n".join(rows) + saved
+
+
+@mcp.tool()
+def query_24lang_cultural_idiom_graph(
+    query_idiom: str,
+    source_lang: str = "en",
+    top_k_cinema_anchors: int = 3,
+) -> str:
+    """Query the 24-Language Cultural Idiom & Transcreation Graph (non-literal cultural equivalents across 24 languages + LLM RLHF/DPO pairs + EdTech cards)."""
+    api_key = _get_api_key()
+    with httpx.Client(timeout=30.0) as client:
+        resp = client.post(
+            f"{API_BASE}/v1/dialogue/idiom-graph",
+            headers={"X-API-Key": api_key},
+            json={"query_idiom": query_idiom, "source_lang": source_lang, "top_k_cinema_anchors": int(top_k_cinema_anchors)},
+        )
+    if resp.status_code >= 400:
+        return f"API Error ({resp.status_code}): {resp.text}"
+    d = resp.json()
+    nd = d.get("matched_idiom_graph_node") or {}
+    ad = nd.get("cultural_adaptations_24lang") or {}
+    pairs_str = ", ".join(f"{k}: {v}" for k, v in list(ad.items())[:12])
+    return (
+        f"Idiom Concept: {nd.get('concept_slug')} | EN: {nd.get('en_canonical')} <-> TR: {nd.get('tr_canonical')}\n"
+        f"Literal Trap Warning: {nd.get('literal_translation_trap')}\n"
+        f"Cultural Adaptations (Sample): {pairs_str}\n"
+        f"DPO Training Pairs Generated: {len(d.get('llm_rlhf_dpo_dataset_preview') or [])}"
+    )
+
+
+@mcp.tool()
+def search_combined_motion_light_atmosphere(
+    camera_motion: str = "static_locked",
+    key_light_angle: str = "rembrandt_45",
+    atmosphere_profile: str = "ambient_drone",
+    target_hex: str = "",
+    top_k: int = 5,
+) -> str:
+    """Combined multi-telemetry search filtering camera motion, key-light angle, acoustic atmosphere & optional HEX color simultaneously."""
+    api_key = _get_api_key()
+    body: dict = {
+        "camera_motion": camera_motion,
+        "key_light_angle": key_light_angle,
+        "atmosphere_profile": atmosphere_profile,
+        "top_k": max(1, min(20, int(top_k))),
+    }
+    if target_hex.strip():
+        body["target_hex"] = target_hex.strip()
+    with httpx.Client(timeout=25.0) as client:
+        resp = client.post(f"{API_BASE}/v1/cinematography/motion-light-search", headers={"X-API-Key": api_key}, json=body)
+    if resp.status_code >= 400:
+        return f"API Error ({resp.status_code}): {resp.text}"
+    d = resp.json()
+    rows = [f"  - {s['title']} @ {s['timecode']} | Palette {s.get('palette_hex')}" for s in (d.get("scenes") or [])]
+    return f"Combined Telemetry Matches ({d.get('matches_count')}):\n" + "\n".join(rows)
+
+
+@mcp.tool()
+def search_24lang_idiom_scene_atlas(
+    phrase: str,
+    top_k_scenes: int = 4,
+) -> str:
+    """Cross-align a dramatic phrase across 24 subtitle languages on real cinema scene timestamps (/v1/dialogue/idiom-atlas)."""
+    api_key = _get_api_key()
+    with httpx.Client(timeout=25.0) as client:
+        resp = client.post(
+            f"{API_BASE}/v1/dialogue/idiom-atlas",
+            headers={"X-API-Key": api_key},
+            json={"phrase": phrase, "top_k_scenes": max(1, min(10, int(top_k_scenes)))},
+        )
+    if resp.status_code >= 400:
+        return f"API Error ({resp.status_code}): {resp.text}"
+    d = resp.json()
+    return f"Discovered {d.get('total_languages_discovered')} aligned languages ({d.get('languages_present')}) across {len(d.get('idiom_atlas_scenes') or [])} scenes."
+
+
+@mcp.tool()
+def get_karanfil_corpus_stats() -> str:
+    """Return live Karanfil Labs indexed visual frame, CIELAB cinematography & 24-language corpus statistics (/v1/cinematography/stats)."""
+    with httpx.Client(timeout=15.0) as client:
+        resp = client.get(f"{API_BASE}/v1/cinematography/stats")
+    if resp.status_code >= 400:
+        return f"API Error ({resp.status_code}): {resp.text}"
+    return f"Live Corpus Telemetry: {resp.text}"
 
 
 def main() -> None:

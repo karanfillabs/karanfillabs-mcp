@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "karanfillabs-mcp"
-version = "0.3.0"
-description = "Official MCP Server for Karanfil Labs 8-Endpoint Visual, Cinematography, NLE Timeline & 24-Language Dialogue DNA API — Frame ID, Similar-Shot, FCPXML/EDL Export, MovieBarcode & 24-Lang Context."
+version = "0.4.0"
+description = "Official 24-Tool MCP Server for Karanfil Labs Cinema, Visual DNA, 3D LUT, E&O Clearance & 24-Language AI Suite — Reverse Storyboard (.fcpxml/.edl), 35mm Authenticity Grader, Optical Flow, Acoustic BPM/Sub-Bass, Blender 3D Light Rigs & Cultural Idiom Graph."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
@@ -16,11 +16,15 @@ keywords = [
     "mcp",
     "model-context-protocol",
     "karanfillabs",
-    "movie-recognition",
+    "cinematography",
+    "color-grading",
+    "lut-generator",
+    "fcpxml",
+    "blender-lighting",
+    "copyright-clearance",
+    "dubbing",
     "video-search",
-    "clip",
-    "anti-piracy",
-    "visual-search"
+    "clip"
 ]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -37,9 +41,10 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://karanfillabs.com"
-Documentation = "https://api.karanfillabs.com/docs"
-Repository = "https://github.com/karanfillabs/karanfillabs-mcp"
+Homepage = "[https://karanfillabs.com](https://karanfillabs.com)"
+Documentation = "[https://api.karanfillabs.com/docs](https://api.karanfillabs.com/docs)"
+OpenAPI = "[https://karanfillabs.com/openapi.json](https://karanfillabs.com/openapi.json)"
+Repository = "[https://github.com/karanfillabs/karanfillabs-mcp](https://github.com/karanfillabs/karanfillabs-mcp)"
 
 [project.scripts]
 karanfillabs-mcp = "karanfillabs_mcp:main"
