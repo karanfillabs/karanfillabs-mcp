@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "karanfillabs-mcp"
 version = "0.4.0"
-description = "Official 24-Tool MCP Server for Karanfil Labs Cinema, Visual DNA, 3D LUT, E&O Clearance and 24-Language AI Suite."
+description = "Official MCP Server for Karanfil Labs 3-Pillar Ecosystem: 29 Cinema/Neuro-Cinema Engines, BioVector Human Genomics (75K GRCh38/ClinVar + 30.9K CRISPR) & AgriDNA Soil Metagenomics (125K NCBI Taxa)."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

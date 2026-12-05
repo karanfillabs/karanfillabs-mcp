@@ -1167,5 +1167,70 @@ def main() -> None:
     mcp.run()
 
 
+
+def _api_json_post(endpoint_path: str, payload_dict: dict) -> dict:
+    import urllib.request as _ur
+    k = os.environ.get("KARANFIL_API_KEY", "").strip()
+    if not k:
+        return {"ok": False, "error": "Set KARANFIL_API_KEY=kl_live_... (Get 50 free credits at https://karanfillabs.com)"}
+    base = os.environ.get("KARANFIL_API_BASE", "https://api.karanfillabs.com").rstrip("/")
+    req = _ur.Request(
+        base + endpoint_path,
+        data=json.dumps(payload_dict).encode("utf-8"),
+        headers={"Content-Type": "application/json", "X-API-Key": k, "User-Agent": "karanfillabs-mcp/0.4.0"},
+        method="POST",
+    )
+    with _ur.urlopen(req, timeout=30) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+# --- PHASE 3 & MULTI-PROJECT TOOLS (CINEMA 21-29 + BIOVECTOR + AGRIDNA) ---
+@mcp.tool()
+def audit_ai_video_continuity_and_pse(
+    ai_generator: str = "sora",
+    clip_duration_sec: float = 6.0,
+    sequence_profile: str = "auto_cinema_scan",
+    lang: str = "en",
+) -> str:
+    """Run AI video continuity/camera-physics debugging and ITU-R BT.1702 / Harding broadcast epilepsy (PSE) safety check."""
+    r_cont = _api_json_post("/v1/studio/continuity-debugger", {"ai_generator": ai_generator, "clip_duration_sec": clip_duration_sec, "telemetry_preset": "morph_drift_at_3s", "lang": lang})
+    r_pse = _api_json_post("/v1/compliance/pse-flash-audit", {"tmdb_id": 18, "sequence_profile": sequence_profile, "fps": 24.0, "lang": lang})
+    return json.dumps({"continuity_debugger": r_cont, "pse_broadcast_audit": r_pse}, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def screen_human_dna_biovector(
+    dna_sequence: str,
+    clinical_focus: str = "auto_all",
+    lang: str = "en",
+) -> str:
+    """Screen a human FASTA/nucleotide sequence in volatile RAM (zero disk retention) against 75,029 GRCh38 MANE & ClinVar reference loci."""
+    res = _api_json_post("/v1/biovector/variant-radar", {"dna_sequence": dna_sequence, "clinical_focus": clinical_focus, "top_k": 4, "lang": lang})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def audit_crispr_off_target_biovector(
+    guide_rna_20nt: str,
+    cas_nuclease: str = "SpCas9_NGG",
+    lang: str = "en",
+) -> str:
+    """Audit a 20-nt CRISPR guide RNA against 30,907 human exonic PAM guides and 768-d GRCh38 loci."""
+    res = _api_json_post("/v1/biovector/crispr-audit", {"guide_rna_20nt": guide_rna_20nt, "cas_nuclease": cas_nuclease, "lang": lang})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def scan_soil_edna_agridna(
+    edna_sequence: str,
+    crop_type: str = "tomato_greenhouse",
+    sample_source: str = "rhizosphere_soil",
+    lang: str = "en",
+) -> str:
+    """Scan agricultural soil/water 16S/ITS/Viral/Oomycete/Nematode eDNA against 125,110 NCBI reference taxa and generate precision bio-fertilizer prescription."""
+    res = _api_json_post("/v1/agridna/microbiome-scan", {"edna_sequence": edna_sequence, "crop_type": crop_type, "sample_source": sample_source, "top_k": 4, "lang": lang})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
 if __name__ == "__main__":
     main()
