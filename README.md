@@ -1,4 +1,4 @@
-# Karanfil Labs MCP Server (`karanfillabs-mcp` v0.4.0)
+# Karanfil Labs MCP Server (`karanfillabs-mcp` v0.5.0)
 
 Official **24-Tool Model Context Protocol (MCP)** server for **[Karanfil Labs](https://karanfillabs.com)** — the Cinema, Visual DNA, Color Science, E&O Copyright Clearance, and 24-Language Dialogue AI Platform.
 
@@ -38,7 +38,7 @@ pip install -U karanfillabs-mcp
 
 ---
 
-## Complete 24 MCP Tools Included in `v0.4.0`
+## Complete 24 MCP Tools Included in `v0.5.0`
 
 | # | MCP Tool Name | API Endpoint | Description |
 |---|---|---|---|

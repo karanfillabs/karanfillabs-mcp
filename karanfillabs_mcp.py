@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Official MCP Server v0.4.0 for Karanfil Labs 24-Endpoint Cinema, Visual DNA, E&O Compliance & 24-Lang AI Platform (https://karanfillabs.com)."""
+"""Official MCP Server v0.5.0 for Karanfil Labs 24-Endpoint Cinema, Visual DNA, E&O Compliance & 24-Lang AI Platform (https://karanfillabs.com)."""
 
 import mimetypes
 import os
@@ -661,7 +661,7 @@ def get_film_color_barcode_timeline(
     ])
 
 # ============================================================================
-# KARANFIL LABS v0.4.0 — CREATIVE STUDIO, E&O COMPLIANCE & PHASE-2 TELEMETRY
+# KARANFIL LABS v0.5.0 — CREATIVE STUDIO, E&O COMPLIANCE & PHASE-2 TELEMETRY
 # ============================================================================
 
 def _load_image_bytes_for_mcp(image_source: str) -> tuple[bytes, str, str]:
@@ -1177,7 +1177,7 @@ def _api_json_post(endpoint_path: str, payload_dict: dict) -> dict:
     req = _ur.Request(
         base + endpoint_path,
         data=json.dumps(payload_dict).encode("utf-8"),
-        headers={"Content-Type": "application/json", "X-API-Key": k, "User-Agent": "karanfillabs-mcp/0.4.0"},
+        headers={"Content-Type": "application/json", "X-API-Key": k, "User-Agent": "karanfillabs-mcp/0.5.0"},
         method="POST",
     )
     with _ur.urlopen(req, timeout=30) as resp:

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "karanfillabs-mcp"
-version = "0.4.0"
+version = "0.5.0"
 description = "Official MCP Server for Karanfil Labs 3-Pillar Ecosystem: 29 Cinema/Neuro-Cinema Engines, BioVector Human Genomics (75K GRCh38/ClinVar + 30.9K CRISPR) & AgriDNA Soil Metagenomics (125K NCBI Taxa)."
 readme = "README.md"
 license = "MIT"
