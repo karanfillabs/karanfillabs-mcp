@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "karanfillabs-mcp"
-version = "0.5.0"
-description = "Official MCP Server for Karanfil Labs 3-Pillar Ecosystem: 29 Cinema/Neuro-Cinema Engines, BioVector Human Genomics (75K GRCh38/ClinVar + 30.9K CRISPR) & AgriDNA Soil Metagenomics (125K NCBI Taxa)."
+version = "1.0.0"
+description = "Official MCP Server v1.0.0 for Karanfil Labs 11-Pillar, 73-Endpoint Scientific, Cinema & Academic Vector Ecosystem in 24 Languages."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -15,7 +15,7 @@ authors = [
 ]
 keywords = ["mcp", "model-context-protocol", "karanfillabs", "cinematography", "lut-generator", "fcpxml", "blender-lighting", "copyright-clearance", "dubbing", "video-search"]
 classifiers = [
-    "Development Status :: 4 - Beta",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",

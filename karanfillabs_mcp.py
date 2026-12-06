@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Official MCP Server v0.5.0 for Karanfil Labs 24-Endpoint Cinema, Visual DNA, E&O Compliance & 24-Lang AI Platform (https://karanfillabs.com)."""
+"""Official MCP Server v1.0.0 for Karanfil Labs 11-Pillar, 73-Endpoint Vector Platform (https://karanfillabs.com)."""
 
 import mimetypes
 import os
+from typing import Any, List, Optional
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -1177,7 +1178,7 @@ def _api_json_post(endpoint_path: str, payload_dict: dict) -> dict:
     req = _ur.Request(
         base + endpoint_path,
         data=json.dumps(payload_dict).encode("utf-8"),
-        headers={"Content-Type": "application/json", "X-API-Key": k, "User-Agent": "karanfillabs-mcp/0.5.0"},
+        headers={"Content-Type": "application/json", "X-API-Key": k, "User-Agent": "karanfillabs-mcp/1.0.0"},
         method="POST",
     )
     with _ur.urlopen(req, timeout=30) as resp:
@@ -1229,6 +1230,355 @@ def scan_soil_edna_agridna(
 ) -> str:
     """Scan agricultural soil/water 16S/ITS/Viral/Oomycete/Nematode eDNA against 125,110 NCBI reference taxa and generate precision bio-fertilizer prescription."""
     res = _api_json_post("/v1/agridna/microbiome-scan", {"edna_sequence": edna_sequence, "crop_type": crop_type, "sample_source": sample_source, "top_k": 4, "lang": lang})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+
+
+# --- PHASE 4-12 SCIENTIFIC, ENGINEERING & ACADEMIC PILLARS (v1.0.0) ---
+
+@mcp.tool()
+def agridna_pathogen_atlas(crop_type: str = 'tomato_greenhouse', category_filter: str = 'fungal_oomycete', keyword: str = '', top_k: int = 5, lang: str = 'auto') -> str:
+    """[AgriDNA #2] DNA Kodu Olmadan Ürün Bazlı Patojen, Zararlı ve Faydalı Bakteri Atlası (POST /v1/agridna/pathogen-atlas)"""
+    raw_p = {
+        "crop_type": crop_type,
+        "category_filter": category_filter,
+        "keyword": keyword,
+        "top_k": top_k,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/agridna/pathogen-atlas", {k: v for k, v in raw_p.items() if v is not None})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def astrovector_asteroid_mining_flyby(radar_mode: str = 'close_earth_flybys_2026_2036', query: str = '', top_k: int = 6, lang: str = 'auto') -> str:
+    """[AstroVector #2] NASA JPL Dünya'ya Yaklaşan Asteroitler (Apophis 2029) & Platin/Metalik Göktaşı Madenciliği Motoru (POST /v1/astrovector/asteroid-mining-flyby)"""
+    raw_p = {
+        "radar_mode": radar_mode,
+        "query": query,
+        "top_k": top_k,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/astrovector/asteroid-mining-flyby", {k: v for k, v in raw_p.items() if v is not None})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def astrovector_earth_twin_radar(filter_preset: str = 'earth_twins_liquid_water', max_distance_ly: Optional[float] = None, top_k: int = 6, lang: str = 'auto') -> str:
+    """[AstroVector #1] 6.476 Resmi NASA Ötegezegeni İçinde Dünya İkizi (ESI) & Sıvı Su Yaşanabilirlik Radarı (POST /v1/astrovector/earth-twin-radar)"""
+    raw_p = {
+        "filter_preset": filter_preset,
+        "max_distance_ly": max_distance_ly,
+        "top_k": top_k,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/astrovector/earth-twin-radar", {k: v for k, v in raw_p.items() if v is not None})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def astrovector_exoplanet_star_atlas(query: str = 'TRAPPIST-1 e', top_k: int = 6, lang: str = 'auto') -> str:
+    """[AstroVector #3] Birleşik NASA Ötegezegen, JPL Göktaşı & Yıldız Spektrum Atlası (float32 • Zero-Hallucination) (POST /v1/astrovector/exoplanet-star-atlas)"""
+    raw_p = {
+        "query": query,
+        "top_k": top_k,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/astrovector/exoplanet-star-atlas", {k: v for k, v in raw_p.items() if v is not None})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def biosphere_conservation_endemic_radar(iucn_filter: str = 'threatened_cr_en_vu', realm_filter: str = 'all', keyword: str = '', top_k: int = 6, lang: str = 'auto') -> str:
+    """[BioSphere #2] IUCN Nesli Tehlikedeki Hayvanlar, Endemik Bitkiler & Zehirli Bitki/Mantar Radarı (POST /v1/biosphere/conservation-endemic-radar)"""
+    raw_p = {
+        "iucn_filter": iucn_filter,
+        "realm_filter": realm_filter,
+        "keyword": keyword,
+        "top_k": top_k,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/biosphere/conservation-endemic-radar", {k: v for k, v in raw_p.items() if v is not None})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def biosphere_marine_hazard_radar(query: str = '', filter_mode: str = 'invasive_and_toxic_alerts', top_k: int = 6, lang: str = 'auto') -> str:
+    """[BioSphere #1] WoRMS Deniz Canlıları, İstilacı Balon/Aslan Balığı Toksin & Koruma Radarı (POST /v1/biosphere/marine-hazard-radar)"""
+    raw_p = {
+        "query": query,
+        "filter_mode": filter_mode,
+        "top_k": top_k,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/biosphere/marine-hazard-radar", {k: v for k, v in raw_p.items() if v is not None})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def biosphere_species_atlas(query: str = 'Olea europaea', search_mode: str = 'exact_verified_taxonomy', top_k: int = 6, lang: str = 'auto') -> str:
+    """[BioSphere #3] 4.000+ Deniz, Hayvan & Kew/USDA Bitki Taksonomi Atlası (float32 • Zero-Hallucination) (POST /v1/biosphere/species-atlas)"""
+    raw_p = {
+        "query": query,
+        "search_mode": search_mode,
+        "top_k": top_k,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/biosphere/species-atlas", {k: v for k, v in raw_p.items() if v is not None})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def biovector_clinical_explorer(preset_mode: str = 'karyotype_47xyy', query_text: str = '47,XYY', max_genes: int = 18, lang: str = 'auto') -> str:
+    """[BioVector #3] DNA Kodu Olmadan Karyotip (47,XYY / 47,XXY / 45,X), Sendrom ve Klinik Gen Araştırma Motoru (POST /v1/biovector/clinical-explorer)"""
+    raw_p = {
+        "preset_mode": preset_mode,
+        "query_text": query_text,
+        "max_genes": max_genes,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/biovector/clinical-explorer", {k: v for k, v in raw_p.items() if v is not None})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def chemcore_element_atlas(query: str = 'Au', top_k: int = 6, lang: str = 'auto') -> str:
+    """[ChemCore #1] 118 IUPAC Periyodik Element & Tam Hassasiyetli (float32) Özellik Atlası (POST /v1/chemcore/element-atlas)"""
+    raw_p = {
+        "query": query,
+        "top_k": top_k,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/chemcore/element-atlas", {k: v for k, v in raw_p.items() if v is not None})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def chemcore_openpharma_radar(drug_query: str = 'Paracetamol', co_medication: str = '', search_mode: str = 'exact_verified_fda', top_k: int = 5, lang: str = 'auto') -> str:
+    """[OpenPharma #3] %100 Doğrulanmış FDA Açık İlaç Formülasyonu, Alerjen & İlaç Çarpışma Radarı (Zero-Hallucination) (POST /v1/chemcore/openpharma-radar)"""
+    raw_p = {
+        "drug_query": drug_query,
+        "co_medication": co_medication,
+        "search_mode": search_mode,
+        "top_k": top_k,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/chemcore/openpharma-radar", {k: v for k, v in raw_p.items() if v is not None})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def chemcore_reaction_simulator(reactant_a: str = 'Na', reactant_b: str = 'Cl', reactant_c: str = '', lang: str = 'auto') -> str:
+    """[ChemCore #2] Ne İle Ne Birleşirse Ne Olur? Deterministik Molekül & Zehirli Gaz Güvenlik Simülatörü (POST /v1/chemcore/reaction-simulator)"""
+    raw_p = {
+        "reactant_a": reactant_a,
+        "reactant_b": reactant_b,
+        "reactant_c": reactant_c,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/chemcore/reaction-simulator", {k: v for k, v in raw_p.items() if v is not None})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def geovector_critical_tech_radar(tech_sector: str = 'ev_battery', element_filter: str = '', top_k: int = 8, lang: str = 'auto') -> str:
+    """[GeoVector #2] USGS Kritik EV Batarya, Güneş Paneli, Yarı İletken & Stratejik Bor/Nadir Toprak Maden Radarı (POST /v1/geovector/critical-tech-radar)"""
+    raw_p = {
+        "tech_sector": tech_sector,
+        "element_filter": element_filter,
+        "top_k": top_k,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/geovector/critical-tech-radar", {k: v for k, v in raw_p.items() if v is not None})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def geovector_field_identifier(mohs_hardness: Optional[float] = 6.0, hardness_tolerance: float = 1.0, streak_or_color: str = 'black', magnetism_filter: str = 'any', top_k: int = 6, lang: str = 'auto') -> str:
+    """[GeoVector #1] Arazide Taş & Cevher Tanıma Motoru (Mohs Sertliği + Çizgi Rengi + Mıknatıslanma) (POST /v1/geovector/field-identifier)"""
+    raw_p = {
+        "mohs_hardness": mohs_hardness,
+        "hardness_tolerance": hardness_tolerance,
+        "streak_or_color": streak_or_color,
+        "magnetism_filter": magnetism_filter,
+        "top_k": top_k,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/geovector/field-identifier", {k: v for k, v in raw_p.items() if v is not None})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def geovector_mineral_atlas(query: str = 'Spodumene', search_mode: str = 'exact_verified_ima', top_k: int = 6, lang: str = 'auto') -> str:
+    """[GeoVector #3] 3.000+ Resmi IMA Dünya Minerali, Kimyasal Formül & Kristal Sistemi Atlası (float32) (POST /v1/geovector/mineral-atlas)"""
+    raw_p = {
+        "query": query,
+        "search_mode": search_mode,
+        "top_k": top_k,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/geovector/mineral-atlas", {k: v for k, v in raw_p.items() if v is not None})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def infracore_infrastructure_atlas(query: str = 'DENIZ ALTI KARAYOLU', search_mode: str = 'exact_gin_verified', top_k: int = 6, lang: str = 'auto') -> str:
+    """[InfraCore #3] 1.200+ İnşaat, Tünel, Ray, Asfalt, Boru, Kablo & Deprem Malzeme Atlası (Sub-5ms GIN + float32) (POST /v1/infracore/infrastructure-atlas)"""
+    raw_p = {
+        "query": query,
+        "search_mode": search_mode,
+        "top_k": top_k,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/infracore/infrastructure-atlas", {k: v for k, v in raw_p.items() if v is not None})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def infracore_mega_project_specifier(infrastructure_domain: str = 'subsea_road_rail_tunnel', depth_or_pressure_value: float = 106.0, seismic_zone: str = 'high_pga_fault_crossing', top_k: int = 5, lang: str = 'auto') -> str:
+    """[InfraCore #1] 10 Disiplinli Mega-Altyapı (Deniz Altı Tünel, YHT Ray, Otoyol/Köprü, Fiber, Su, Doğalgaz, Kanalizasyon, Elektrik) Şartname Tasarımcısı (POST /v1/infracore/mega-project-specifier)"""
+    raw_p = {
+        "infrastructure_domain": infrastructure_domain,
+        "depth_or_pressure_value": depth_or_pressure_value,
+        "seismic_zone": seismic_zone,
+        "top_k": top_k,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/infracore/mega-project-specifier", {k: v for k, v in raw_p.items() if v is not None})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def infracore_seismic_durability_calculator(calculation_type: str = 'gas_or_water_pipe_wall_barlow', diameter_or_depth_mm_or_m: float = 914.0, operating_pressure_bar_or_pga_g: float = 75.0, soil_class_tbdy: str = 'ZF', steel_or_material_grade: str = 'API 5L X70', lang: str = 'auto') -> str:
+    """[InfraCore #2] Deterministik Barlow Boru Et Kalınlığı, Deniz Altı Tünel Basıncı & TBDY 2018 Deprem/Zemin Hesaplayıcı (POST /v1/infracore/seismic-durability-calculator)"""
+    raw_p = {
+        "calculation_type": calculation_type,
+        "diameter_or_depth_mm_or_m": diameter_or_depth_mm_or_m,
+        "operating_pressure_bar_or_pga_g": operating_pressure_bar_or_pga_g,
+        "soil_class_tbdy": soil_class_tbdy,
+        "steel_or_material_grade": steel_or_material_grade,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/infracore/seismic-durability-calculator", {k: v for k, v in raw_p.items() if v is not None})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def matvector_crystal_formula_atlas(query: str = 'LiFePO4', search_mode: str = 'exact_verified_doe', top_k: int = 6, lang: str = 'auto') -> str:
+    """[MatVector #3] 10.000+ ABD Enerji Bakanlığı (DOE/LBNL) İnorganik Bileşik, Batarya & Perovskit DNA Atlası (float32) (POST /v1/matvector/crystal-formula-atlas)"""
+    raw_p = {
+        "query": query,
+        "search_mode": search_mode,
+        "top_k": top_k,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/matvector/crystal-formula-atlas", {k: v for k, v in raw_p.items() if v is not None})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def matvector_engineering_selector(min_operating_temp_c: int = 300, electrical_behavior: str = 'high_conductor_metal', require_lead_free_rohs: bool = True, low_cost_earth_abundant_only: bool = True, must_contain_element: str = '', top_k: int = 6, lang: str = 'auto') -> str:
+    """[MatVector #1] Yüksek Isı (300°C–3000°C), Kurşunsuz (RoHS), Düşük Maliyet & İletkenlik Mühendislik Malzeme Seçici (POST /v1/matvector/engineering-selector)"""
+    raw_p = {
+        "min_operating_temp_c": min_operating_temp_c,
+        "electrical_behavior": electrical_behavior,
+        "require_lead_free_rohs": require_lead_free_rohs,
+        "low_cost_earth_abundant_only": low_cost_earth_abundant_only,
+        "must_contain_element": must_contain_element,
+        "top_k": top_k,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/matvector/engineering-selector", {k: v for k, v in raw_p.items() if v is not None})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def matvector_superalloy_steel_radar(min_yield_strength_mpa: float = 1400.0, alloy_family: str = 'all_high_strength', top_k: int = 6, lang: str = 'auto') -> str:
+    """[MatVector #2] Savunma, Havacılık & Otomotiv Süper Çelik / Alaşım Akma Dayanımı (MPa) & Metalik Cam Radarı (POST /v1/matvector/superalloy-steel-radar)"""
+    raw_p = {
+        "min_yield_strength_mpa": min_yield_strength_mpa,
+        "alloy_family": alloy_family,
+        "top_k": top_k,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/matvector/superalloy-steel-radar", {k: v for k, v in raw_p.items() if v is not None})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def purelabel_food_ecode_radar(food_label_or_ecodes: str = 'E171, E250, E102, E621, E300', lang: str = 'auto') -> str:
+    """[PureLabel #2] Gıda E-Kodu, AB Yasaklı Katkı (E171), Çocuk Hiperaktivite Boyası & Vegan Radarı (POST /v1/purelabel/food-ecode-radar)"""
+    raw_p = {
+        "food_label_or_ecodes": food_label_or_ecodes,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/purelabel/food-ecode-radar", {k: v for k, v in raw_p.items() if v is not None})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def purelabel_inci_label_scanner(ingredient_list_text: str = 'Aqua, Glycerin, Sodium Lauryl Sulfate, Isopropyl Myristate, Niacinamide, Parfum, Butylphenyl Methylpropional, Propylparaben', target_profile: str = 'general_adult', lang: str = 'auto') -> str:
+    """[PureLabel #1] Şampuan, Krem, Güneş Koruyucu & Bebek Ürünü INCI Etiket Zehir/Hormon Bozucu/Sivilce Tarayıcı (0–100 Puan) (POST /v1/purelabel/inci-label-scanner)"""
+    raw_p = {
+        "ingredient_list_text": ingredient_list_text,
+        "target_profile": target_profile,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/purelabel/inci-label-scanner", {k: v for k, v in raw_p.items() if v is not None})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def purelabel_ingredient_atlas(query: str = 'Butylphenyl Methylpropional', search_mode: str = 'exact_verified_cosing_efsa', top_k: int = 6, lang: str = 'auto') -> str:
+    """[PureLabel #3] 23.000+ Resmi EU CosIng Kozmetik INCI & EFSA Katkı Maddesi Atlası (float32 • Zero-Hallucination) (POST /v1/purelabel/ingredient-atlas)"""
+    raw_p = {
+        "query": query,
+        "search_mode": search_mode,
+        "top_k": top_k,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/purelabel/ingredient-atlas", {k: v for k, v in raw_p.items() if v is not None})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def scholarcore_discipline_landmark_atlas(discipline: str = 'computer_science_ai', era_filter: str = 'all_time_landmarks', top_k: int = 8, lang: Optional[str] = 'en') -> str:
+    """[ScholarCore #3] 19-Department Seminal & Modern Breakthrough Literature Atlas (Sub-5ms GIN) (POST /v1/scholarcore/discipline-landmark-atlas)"""
+    raw_p = {
+        "discipline": discipline,
+        "era_filter": era_filter,
+        "top_k": top_k,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/scholarcore/discipline-landmark-atlas", {k: v for k, v in raw_p.items() if v is not None})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def scholarcore_doi_citation_auditor(doi_or_citation_text: str, lang: Optional[str] = 'en') -> str:
+    """[ScholarCore #2] Zero-Hallucination Fake Citation / DOI Detector & Instant APA 7, IEEE, MLA 9 & BibTeX Formatter (POST /v1/scholarcore/doi-citation-auditor)"""
+    raw_p = {
+        "doi_or_citation_text": doi_or_citation_text,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/scholarcore/doi-citation-auditor", {k: v for k, v in raw_p.items() if v is not None})
+    return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def scholarcore_semantic_paper_finder(query: str, discipline: str = 'all', only_free_open_access_pdf: bool = False, min_publication_year: Optional[int] = None, include_global_260m_federation: bool = True, top_k: int = 6, lang: Optional[str] = 'en') -> str:
+    """[ScholarCore #1] 19-Faculty Semantic Academic Paper & Legal Free Open-Access PDF Finder (Sub-5ms GIN + 768-d float32 + 260M+ OpenAlex CC0) (POST /v1/scholarcore/semantic-paper-finder)"""
+    raw_p = {
+        "query": query,
+        "discipline": discipline,
+        "only_free_open_access_pdf": only_free_open_access_pdf,
+        "min_publication_year": min_publication_year,
+        "include_global_260m_federation": include_global_260m_federation,
+        "top_k": top_k,
+        "lang": lang,
+    }
+    res = _api_json_post("/v1/scholarcore/semantic-paper-finder", {k: v for k, v in raw_p.items() if v is not None})
     return json.dumps(res, ensure_ascii=False, indent=2)
 
 
