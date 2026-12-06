@@ -1239,7 +1239,7 @@ def scan_soil_edna_agridna(
 
 @mcp.tool()
 def agridna_pathogen_atlas(crop_type: str = 'tomato_greenhouse', category_filter: str = 'fungal_oomycete', keyword: str = '', top_k: int = 5, lang: str = 'auto') -> str:
-    """[AgriDNA #2] DNA Kodu Olmadan Ürün Bazlı Patojen, Zararlı ve Faydalı Bakteri Atlası (POST /v1/agridna/pathogen-atlas)"""
+    """[AgriDNA #2] Sequence-Free Crop Pathogen, Pest & Beneficial Rhizosphere Microbiome Reference Atlas (POST /v1/agridna/pathogen-atlas)"""
     raw_p = {
         "crop_type": crop_type,
         "category_filter": category_filter,
@@ -1253,7 +1253,7 @@ def agridna_pathogen_atlas(crop_type: str = 'tomato_greenhouse', category_filter
 
 @mcp.tool()
 def astrovector_asteroid_mining_flyby(radar_mode: str = 'close_earth_flybys_2026_2036', query: str = '', top_k: int = 6, lang: str = 'auto') -> str:
-    """[AstroVector #2] NASA JPL Dünya'ya Yaklaşan Asteroitler (Apophis 2029) & Platin/Metalik Göktaşı Madenciliği Motoru (POST /v1/astrovector/asteroid-mining-flyby)"""
+    """[AstroVector #2] NASA JPL Near-Earth Asteroid Flybys (Apophis 2029) & Metallic/Platinum Asteroid Mining Radar (POST /v1/astrovector/asteroid-mining-flyby)"""
     raw_p = {
         "radar_mode": radar_mode,
         "query": query,
@@ -1266,7 +1266,7 @@ def astrovector_asteroid_mining_flyby(radar_mode: str = 'close_earth_flybys_2026
 
 @mcp.tool()
 def astrovector_earth_twin_radar(filter_preset: str = 'earth_twins_liquid_water', max_distance_ly: Optional[float] = None, top_k: int = 6, lang: str = 'auto') -> str:
-    """[AstroVector #1] 6.476 Resmi NASA Ötegezegeni İçinde Dünya İkizi (ESI) & Sıvı Su Yaşanabilirlik Radarı (POST /v1/astrovector/earth-twin-radar)"""
+    """[AstroVector #1] Earth Similarity Index (ESI) & Liquid-Water Habitability Radar Across 6,476 Official NASA Exoplanets (POST /v1/astrovector/earth-twin-radar)"""
     raw_p = {
         "filter_preset": filter_preset,
         "max_distance_ly": max_distance_ly,
@@ -1279,7 +1279,7 @@ def astrovector_earth_twin_radar(filter_preset: str = 'earth_twins_liquid_water'
 
 @mcp.tool()
 def astrovector_exoplanet_star_atlas(query: str = 'TRAPPIST-1 e', top_k: int = 6, lang: str = 'auto') -> str:
-    """[AstroVector #3] Birleşik NASA Ötegezegen, JPL Göktaşı & Yıldız Spektrum Atlası (float32 • Zero-Hallucination) (POST /v1/astrovector/exoplanet-star-atlas)"""
+    """[AstroVector #3] Unified NASA Exoplanet, JPL Asteroid & Stellar Spectrum Atlas (float32 • Zero-Hallucination) (POST /v1/astrovector/exoplanet-star-atlas)"""
     raw_p = {
         "query": query,
         "top_k": top_k,
@@ -1291,7 +1291,7 @@ def astrovector_exoplanet_star_atlas(query: str = 'TRAPPIST-1 e', top_k: int = 6
 
 @mcp.tool()
 def biosphere_conservation_endemic_radar(iucn_filter: str = 'threatened_cr_en_vu', realm_filter: str = 'all', keyword: str = '', top_k: int = 6, lang: str = 'auto') -> str:
-    """[BioSphere #2] IUCN Nesli Tehlikedeki Hayvanlar, Endemik Bitkiler & Zehirli Bitki/Mantar Radarı (POST /v1/biosphere/conservation-endemic-radar)"""
+    """[BioSphere #2] IUCN Endangered Fauna, Endemic Flora & Toxic Plant/Fungi Risk Radar (POST /v1/biosphere/conservation-endemic-radar)"""
     raw_p = {
         "iucn_filter": iucn_filter,
         "realm_filter": realm_filter,
@@ -1305,7 +1305,7 @@ def biosphere_conservation_endemic_radar(iucn_filter: str = 'threatened_cr_en_vu
 
 @mcp.tool()
 def biosphere_marine_hazard_radar(query: str = '', filter_mode: str = 'invasive_and_toxic_alerts', top_k: int = 6, lang: str = 'auto') -> str:
-    """[BioSphere #1] WoRMS Deniz Canlıları, İstilacı Balon/Aslan Balığı Toksin & Koruma Radarı (POST /v1/biosphere/marine-hazard-radar)"""
+    """[BioSphere #1] WoRMS Marine Species, Invasive Pufferfish/Lionfish Neurotoxin & Conservation Radar (POST /v1/biosphere/marine-hazard-radar)"""
     raw_p = {
         "query": query,
         "filter_mode": filter_mode,
@@ -1318,7 +1318,7 @@ def biosphere_marine_hazard_radar(query: str = '', filter_mode: str = 'invasive_
 
 @mcp.tool()
 def biosphere_species_atlas(query: str = 'Olea europaea', search_mode: str = 'exact_verified_taxonomy', top_k: int = 6, lang: str = 'auto') -> str:
-    """[BioSphere #3] 4.000+ Deniz, Hayvan & Kew/USDA Bitki Taksonomi Atlası (float32 • Zero-Hallucination) (POST /v1/biosphere/species-atlas)"""
+    """[BioSphere #3] 4,732+ Marine, Fauna & Kew/USDA Botanical Taxonomy Atlas (float32 • Zero-Hallucination) (POST /v1/biosphere/species-atlas)"""
     raw_p = {
         "query": query,
         "search_mode": search_mode,
@@ -1331,7 +1331,7 @@ def biosphere_species_atlas(query: str = 'Olea europaea', search_mode: str = 'ex
 
 @mcp.tool()
 def biovector_clinical_explorer(preset_mode: str = 'karyotype_47xyy', query_text: str = '47,XYY', max_genes: int = 18, lang: str = 'auto') -> str:
-    """[BioVector #3] DNA Kodu Olmadan Karyotip (47,XYY / 47,XXY / 45,X), Sendrom ve Klinik Gen Araştırma Motoru (POST /v1/biovector/clinical-explorer)"""
+    """[BioVector #3] Sequence-Free Karyotype (47,XYY / 47,XXY / 45,X), Genetic Syndrome & Clinical Gene Explorer (POST /v1/biovector/clinical-explorer)"""
     raw_p = {
         "preset_mode": preset_mode,
         "query_text": query_text,
@@ -1344,7 +1344,7 @@ def biovector_clinical_explorer(preset_mode: str = 'karyotype_47xyy', query_text
 
 @mcp.tool()
 def chemcore_element_atlas(query: str = 'Au', top_k: int = 6, lang: str = 'auto') -> str:
-    """[ChemCore #1] 118 IUPAC Periyodik Element & Tam Hassasiyetli (float32) Özellik Atlası (POST /v1/chemcore/element-atlas)"""
+    """[ChemCore #1] All 118 IUPAC Periodic Elements & Full-Precision (float32) Atomic Property Atlas (POST /v1/chemcore/element-atlas)"""
     raw_p = {
         "query": query,
         "top_k": top_k,
@@ -1356,7 +1356,7 @@ def chemcore_element_atlas(query: str = 'Au', top_k: int = 6, lang: str = 'auto'
 
 @mcp.tool()
 def chemcore_openpharma_radar(drug_query: str = 'Paracetamol', co_medication: str = '', search_mode: str = 'exact_verified_fda', top_k: int = 5, lang: str = 'auto') -> str:
-    """[OpenPharma #3] %100 Doğrulanmış FDA Açık İlaç Formülasyonu, Alerjen & İlaç Çarpışma Radarı (Zero-Hallucination) (POST /v1/chemcore/openpharma-radar)"""
+    """[OpenPharma #3] 100% Verified FDA Drug Formulation, Excipient Allergen & CYP450 Interaction Radar (Zero-Hallucination) (POST /v1/chemcore/openpharma-radar)"""
     raw_p = {
         "drug_query": drug_query,
         "co_medication": co_medication,
@@ -1370,7 +1370,7 @@ def chemcore_openpharma_radar(drug_query: str = 'Paracetamol', co_medication: st
 
 @mcp.tool()
 def chemcore_reaction_simulator(reactant_a: str = 'Na', reactant_b: str = 'Cl', reactant_c: str = '', lang: str = 'auto') -> str:
-    """[ChemCore #2] Ne İle Ne Birleşirse Ne Olur? Deterministik Molekül & Zehirli Gaz Güvenlik Simülatörü (POST /v1/chemcore/reaction-simulator)"""
+    """[ChemCore #2] Deterministic Chemical Reaction, Incompatibility & Toxic-Gas Safety Simulator (POST /v1/chemcore/reaction-simulator)"""
     raw_p = {
         "reactant_a": reactant_a,
         "reactant_b": reactant_b,
@@ -1383,7 +1383,7 @@ def chemcore_reaction_simulator(reactant_a: str = 'Na', reactant_b: str = 'Cl', 
 
 @mcp.tool()
 def geovector_critical_tech_radar(tech_sector: str = 'ev_battery', element_filter: str = '', top_k: int = 8, lang: str = 'auto') -> str:
-    """[GeoVector #2] USGS Kritik EV Batarya, Güneş Paneli, Yarı İletken & Stratejik Bor/Nadir Toprak Maden Radarı (POST /v1/geovector/critical-tech-radar)"""
+    """[GeoVector #2] USGS Critical EV Battery, Solar, Semiconductor & Strategic Boron/Rare-Earth Ore Radar (POST /v1/geovector/critical-tech-radar)"""
     raw_p = {
         "tech_sector": tech_sector,
         "element_filter": element_filter,
@@ -1396,7 +1396,7 @@ def geovector_critical_tech_radar(tech_sector: str = 'ev_battery', element_filte
 
 @mcp.tool()
 def geovector_field_identifier(mohs_hardness: Optional[float] = 6.0, hardness_tolerance: float = 1.0, streak_or_color: str = 'black', magnetism_filter: str = 'any', top_k: int = 6, lang: str = 'auto') -> str:
-    """[GeoVector #1] Arazide Taş & Cevher Tanıma Motoru (Mohs Sertliği + Çizgi Rengi + Mıknatıslanma) (POST /v1/geovector/field-identifier)"""
+    """[GeoVector #1] Field Rock & Ore Identifier Engine (Mohs Hardness + Streak Color + Magnetism) (POST /v1/geovector/field-identifier)"""
     raw_p = {
         "mohs_hardness": mohs_hardness,
         "hardness_tolerance": hardness_tolerance,
@@ -1411,7 +1411,7 @@ def geovector_field_identifier(mohs_hardness: Optional[float] = 6.0, hardness_to
 
 @mcp.tool()
 def geovector_mineral_atlas(query: str = 'Spodumene', search_mode: str = 'exact_verified_ima', top_k: int = 6, lang: str = 'auto') -> str:
-    """[GeoVector #3] 3.000+ Resmi IMA Dünya Minerali, Kimyasal Formül & Kristal Sistemi Atlası (float32) (POST /v1/geovector/mineral-atlas)"""
+    """[GeoVector #3] 4,586+ Official IMA/RRUFF World Minerals, Chemical Formula & Crystal System Atlas (float32) (POST /v1/geovector/mineral-atlas)"""
     raw_p = {
         "query": query,
         "search_mode": search_mode,
@@ -1424,7 +1424,7 @@ def geovector_mineral_atlas(query: str = 'Spodumene', search_mode: str = 'exact_
 
 @mcp.tool()
 def infracore_infrastructure_atlas(query: str = 'DENIZ ALTI KARAYOLU', search_mode: str = 'exact_gin_verified', top_k: int = 6, lang: str = 'auto') -> str:
-    """[InfraCore #3] 1.200+ İnşaat, Tünel, Ray, Asfalt, Boru, Kablo & Deprem Malzeme Atlası (Sub-5ms GIN + float32) (POST /v1/infracore/infrastructure-atlas)"""
+    """[InfraCore #3] 1,193+ Civil, Subsea Tunnel, High-Speed Rail, Asphalt, Pipeline, Cable & Seismic Spec Atlas (Sub-5ms GIN + float32) (POST /v1/infracore/infrastructure-atlas)"""
     raw_p = {
         "query": query,
         "search_mode": search_mode,
@@ -1437,7 +1437,7 @@ def infracore_infrastructure_atlas(query: str = 'DENIZ ALTI KARAYOLU', search_mo
 
 @mcp.tool()
 def infracore_mega_project_specifier(infrastructure_domain: str = 'subsea_road_rail_tunnel', depth_or_pressure_value: float = 106.0, seismic_zone: str = 'high_pga_fault_crossing', top_k: int = 5, lang: str = 'auto') -> str:
-    """[InfraCore #1] 10 Disiplinli Mega-Altyapı (Deniz Altı Tünel, YHT Ray, Otoyol/Köprü, Fiber, Su, Doğalgaz, Kanalizasyon, Elektrik) Şartname Tasarımcısı (POST /v1/infracore/mega-project-specifier)"""
+    """[InfraCore #1] 10-Discipline Mega-Infrastructure Specifier (Subsea Tunnel, High-Speed Rail, Bridge, Fiber, Water, Gas & Grid) (POST /v1/infracore/mega-project-specifier)"""
     raw_p = {
         "infrastructure_domain": infrastructure_domain,
         "depth_or_pressure_value": depth_or_pressure_value,
@@ -1451,7 +1451,7 @@ def infracore_mega_project_specifier(infrastructure_domain: str = 'subsea_road_r
 
 @mcp.tool()
 def infracore_seismic_durability_calculator(calculation_type: str = 'gas_or_water_pipe_wall_barlow', diameter_or_depth_mm_or_m: float = 914.0, operating_pressure_bar_or_pga_g: float = 75.0, soil_class_tbdy: str = 'ZF', steel_or_material_grade: str = 'API 5L X70', lang: str = 'auto') -> str:
-    """[InfraCore #2] Deterministik Barlow Boru Et Kalınlığı, Deniz Altı Tünel Basıncı & TBDY 2018 Deprem/Zemin Hesaplayıcı (POST /v1/infracore/seismic-durability-calculator)"""
+    """[InfraCore #2] Deterministic ASME B31.8 Barlow Pipe Wall, Subsea Hydrostatic Pressure & Eurocode 8 / TBDY 2018 Seismic Calculator (POST /v1/infracore/seismic-durability-calculator)"""
     raw_p = {
         "calculation_type": calculation_type,
         "diameter_or_depth_mm_or_m": diameter_or_depth_mm_or_m,
@@ -1466,7 +1466,7 @@ def infracore_seismic_durability_calculator(calculation_type: str = 'gas_or_wate
 
 @mcp.tool()
 def matvector_crystal_formula_atlas(query: str = 'LiFePO4', search_mode: str = 'exact_verified_doe', top_k: int = 6, lang: str = 'auto') -> str:
-    """[MatVector #3] 10.000+ ABD Enerji Bakanlığı (DOE/LBNL) İnorganik Bileşik, Batarya & Perovskit DNA Atlası (float32) (POST /v1/matvector/crystal-formula-atlas)"""
+    """[MatVector #3] 11,425+ U.S. DOE / LBNL Materials Project Inorganic Crystal, Battery & Perovskite Atlas (float32) (POST /v1/matvector/crystal-formula-atlas)"""
     raw_p = {
         "query": query,
         "search_mode": search_mode,
@@ -1479,7 +1479,7 @@ def matvector_crystal_formula_atlas(query: str = 'LiFePO4', search_mode: str = '
 
 @mcp.tool()
 def matvector_engineering_selector(min_operating_temp_c: int = 300, electrical_behavior: str = 'high_conductor_metal', require_lead_free_rohs: bool = True, low_cost_earth_abundant_only: bool = True, must_contain_element: str = '', top_k: int = 6, lang: str = 'auto') -> str:
-    """[MatVector #1] Yüksek Isı (300°C–3000°C), Kurşunsuz (RoHS), Düşük Maliyet & İletkenlik Mühendislik Malzeme Seçici (POST /v1/matvector/engineering-selector)"""
+    """[MatVector #1] High-Temperature (300°C–3000°C), RoHS Lead-Free, Bandgap & Conductivity Engineering Material Selector (POST /v1/matvector/engineering-selector)"""
     raw_p = {
         "min_operating_temp_c": min_operating_temp_c,
         "electrical_behavior": electrical_behavior,
@@ -1495,7 +1495,7 @@ def matvector_engineering_selector(min_operating_temp_c: int = 300, electrical_b
 
 @mcp.tool()
 def matvector_superalloy_steel_radar(min_yield_strength_mpa: float = 1400.0, alloy_family: str = 'all_high_strength', top_k: int = 6, lang: str = 'auto') -> str:
-    """[MatVector #2] Savunma, Havacılık & Otomotiv Süper Çelik / Alaşım Akma Dayanımı (MPa) & Metalik Cam Radarı (POST /v1/matvector/superalloy-steel-radar)"""
+    """[MatVector #2] Aerospace, Defense & Automotive Superalloy / Ultra-High-Strength Steel Yield (MPa) & Metallic Glass Radar (POST /v1/matvector/superalloy-steel-radar)"""
     raw_p = {
         "min_yield_strength_mpa": min_yield_strength_mpa,
         "alloy_family": alloy_family,
@@ -1508,7 +1508,7 @@ def matvector_superalloy_steel_radar(min_yield_strength_mpa: float = 1400.0, all
 
 @mcp.tool()
 def purelabel_food_ecode_radar(food_label_or_ecodes: str = 'E171, E250, E102, E621, E300', lang: str = 'auto') -> str:
-    """[PureLabel #2] Gıda E-Kodu, AB Yasaklı Katkı (E171), Çocuk Hiperaktivite Boyası & Vegan Radarı (POST /v1/purelabel/food-ecode-radar)"""
+    """[PureLabel #2] EFSA Food E-Code, EU-Banned Additive (E171), Pediatric Hyperactivity Dye & Vegan Safety Radar (POST /v1/purelabel/food-ecode-radar)"""
     raw_p = {
         "food_label_or_ecodes": food_label_or_ecodes,
         "lang": lang,
@@ -1519,7 +1519,7 @@ def purelabel_food_ecode_radar(food_label_or_ecodes: str = 'E171, E250, E102, E6
 
 @mcp.tool()
 def purelabel_inci_label_scanner(ingredient_list_text: str = 'Aqua, Glycerin, Sodium Lauryl Sulfate, Isopropyl Myristate, Niacinamide, Parfum, Butylphenyl Methylpropional, Propylparaben', target_profile: str = 'general_adult', lang: str = 'auto') -> str:
-    """[PureLabel #1] Şampuan, Krem, Güneş Koruyucu & Bebek Ürünü INCI Etiket Zehir/Hormon Bozucu/Sivilce Tarayıcı (0–100 Puan) (POST /v1/purelabel/inci-label-scanner)"""
+    """[PureLabel #1] Cosmetic, Sunscreen & Baby Care INCI Ingredient Toxin, EU Annex II Ban, EDC & Comedogenic Scanner (0–100) (POST /v1/purelabel/inci-label-scanner)"""
     raw_p = {
         "ingredient_list_text": ingredient_list_text,
         "target_profile": target_profile,
@@ -1531,7 +1531,7 @@ def purelabel_inci_label_scanner(ingredient_list_text: str = 'Aqua, Glycerin, So
 
 @mcp.tool()
 def purelabel_ingredient_atlas(query: str = 'Butylphenyl Methylpropional', search_mode: str = 'exact_verified_cosing_efsa', top_k: int = 6, lang: str = 'auto') -> str:
-    """[PureLabel #3] 23.000+ Resmi EU CosIng Kozmetik INCI & EFSA Katkı Maddesi Atlası (float32 • Zero-Hallucination) (POST /v1/purelabel/ingredient-atlas)"""
+    """[PureLabel #3] 22,860+ Official EU CosIng Cosmetic INCI & EFSA Food Additive Atlas (Sub-5ms GIN + float32) (POST /v1/purelabel/ingredient-atlas)"""
     raw_p = {
         "query": query,
         "search_mode": search_mode,

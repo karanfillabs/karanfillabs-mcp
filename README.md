@@ -46,58 +46,58 @@ Or install via PyPI: `pip install -U karanfillabs-mcp`
 |---|---|---|
 | 1 | `identify_scene_from_image` | Identify a movie or TV series episode from a local video frame file path or direct image URL. |
 | 2 | `search_scenes_by_text` | Search millions of cinema and TV frames using an English natural-language scene description. |
-| 3 | `search_cinematography_palette` | Search B2B cinema & TV reference scenes by HEX color palette, lighting mood, harmony, camera shot scale, symme |
-| 4 | `search_dialogue_timestamp` | Find the exact movie/series episode and HH:MM:SS scene timestamp from a remembered quote or dialogue topic acr |
-| 5 | `check_visual_dna_status` | Check Karanfil Labs API health plus live Visual DNA, Cinematography Color DNA, and 24-Language Dialogue DNA st |
-| 6 | `match_similar_shot_from_image` | Find visually and colorimetrically matching cinema reference shots from a local storyboard/reference image or  |
-| 7 | `analyze_dialogue_phrase_context` | Search 24-language dialogue with surrounding speech cadence, clip cut window, aligned parallel tracks, and sho |
-| 8 | `export_nle_editing_timeline` | Generate ready-to-import NLE editing timelines (Final Cut / DaVinci FCPXML 1.10, Premiere CMX3600 EDL, SRT, JS |
-| 9 | `get_film_color_barcode_timeline` | Retrieve a movie or TV episode's chronological MovieBarcode HEX palette, visual rhythm curve, and symmetry pea |
-| 10 | `generate_3d_cube_lut` | Synthesize a DaVinci Resolve / Premiere Pro / Unreal Engine .cube 3D LUT & ASC-CDL color recipe from any movie |
-| 11 | `extract_director_style_fingerprint` | Extract a film's Average Shot Length (ASL editing pace), framing distribution, 3-act color arc & camera-locked |
-| 12 | `audit_dubbing_lip_sync_fit` | Audit 24-language dubbing translation timing (lip-sync isochrony, syllable ratio & CPS speaking speed) against |
-| 13 | `get_emotional_tension_arc` | Compute chronological 0-100 dramatic tension curve, top 3 climax windows & pure visual silence corridors for a |
-| 14 | `script_to_dop_shotlist` | Reverse Storyboard: convert screenplay or commercial copy into a cinema-grounded DOP shotlist (camera scale, l |
-| 15 | `grade_shot_35mm_authenticity` | Audit any AI-generated frame or camera still for 35mm Cinematic Authenticity (0-100), AI cliché flags, Fincher |
-| 16 | `audit_visual_copyright_clearance` | Run a zero-retention RAM Visual Copyright / Substantial Similarity E&O Clearance Audit on a storyboard, ad fra |
-| 17 | `find_graphic_match_cuts` | Find cross-topic Graphic Match-Cut transitions (e.g. full moon -> coffee cup / eye) sharing radial circularity |
-| 18 | `search_optical_flow_camera_motion` | Search 3.58M+ scenes by Phase-2 Optical Flow Camera Motion DNA (pan, tilt, dolly_zoom, handheld_shake, trackin |
-| 19 | `search_acoustic_atmosphere_envelope` | Search 3.58M+ scenes by Phase-2 Acoustic & Music Envelope (sub_bass_explosion, whisper_intimate, dead_silence_ |
-| 20 | `search_3d_lighting_direction_rig` | Search 3.58M+ scenes by Phase-2 3D Lighting Angle (rim_backlight, side_split_right, side_split_left, rembrandt |
-| 21 | `query_24lang_cultural_idiom_graph` | Query the 24-Language Cultural Idiom & Transcreation Graph (non-literal cultural equivalents across 24 languag |
-| 22 | `search_combined_motion_light_atmosphere` | Combined multi-telemetry search filtering camera motion, key-light angle, acoustic atmosphere & optional HEX c |
-| 23 | `search_24lang_idiom_scene_atlas` | Cross-align a dramatic phrase across 24 subtitle languages on real cinema scene timestamps (/v1/dialogue/idiom |
-| 24 | `get_karanfil_corpus_stats` | Return live Karanfil Labs indexed visual frame, CIELAB cinematography & 24-language corpus statistics (/v1/cin |
-| 25 | `audit_ai_video_continuity_and_pse` | Run AI video continuity/camera-physics debugging and ITU-R BT.1702 / Harding broadcast epilepsy (PSE) safety c |
-| 26 | `screen_human_dna_biovector` | Screen a human FASTA/nucleotide sequence in volatile RAM (zero disk retention) against 75,029 GRCh38 MANE & Cl |
+| 3 | `search_cinematography_palette` | Search B2B cinema & TV reference scenes by HEX color palette, lighting mood, harmony, camera shot scale, symmetry, and aspect ratio. |
+| 4 | `search_dialogue_timestamp` | Find the exact movie/series episode and HH:MM:SS scene timestamp from a remembered quote or dialogue topic across 24 languages. |
+| 5 | `check_visual_dna_status` | Check Karanfil Labs API health plus live Visual DNA, Cinematography Color DNA, and 24-Language Dialogue DNA statistics (no API key required). |
+| 6 | `match_similar_shot_from_image` | Find visually and colorimetrically matching cinema reference shots from a local storyboard/reference image or URL. |
+| 7 | `analyze_dialogue_phrase_context` | Search 24-language dialogue with surrounding speech cadence, clip cut window, aligned parallel tracks, and shot DNA. |
+| 8 | `export_nle_editing_timeline` | Generate ready-to-import NLE editing timelines (Final Cut / DaVinci FCPXML 1.10, Premiere CMX3600 EDL, SRT, JSON). |
+| 9 | `get_film_color_barcode_timeline` | Retrieve a movie or TV episode's chronological MovieBarcode HEX palette, visual rhythm curve, and symmetry peaks. |
+| 10 | `generate_3d_cube_lut` | Synthesize a DaVinci Resolve / Premiere Pro / Unreal Engine .cube 3D LUT & ASC-CDL color recipe from any movie TMDB ID, scene_id, or color harmony. |
+| 11 | `extract_director_style_fingerprint` | Extract a film's Average Shot Length (ASL editing pace), framing distribution, 3-act color arc & camera-locked AI video prompt. |
+| 12 | `audit_dubbing_lip_sync_fit` | Audit 24-language dubbing translation timing (lip-sync isochrony, syllable ratio & CPS speaking speed) against real cinema precedents. |
+| 13 | `get_emotional_tension_arc` | Compute chronological 0-100 dramatic tension curve, top 3 climax windows & pure visual silence corridors for an indexed movie or series. |
+| 14 | `script_to_dop_shotlist` | Reverse Storyboard: convert screenplay or commercial copy into a cinema-grounded DOP shotlist (camera scale, lens, lighting, 5-HEX palette) + FCPXML/EDL. |
+| 15 | `grade_shot_35mm_authenticity` | Audit any AI-generated frame or camera still for 35mm Cinematic Authenticity (0-100), AI cliché flags, Fincher/Deakins HEX fixes & corrective .cube LUT. |
+| 16 | `audit_visual_copyright_clearance` | Run a zero-retention RAM Visual Copyright / Substantial Similarity E&O Clearance Audit on a storyboard, ad frame, or AI visual. |
+| 17 | `find_graphic_match_cuts` | Find cross-topic Graphic Match-Cut transitions (e.g. full moon -> coffee cup / eye) sharing radial circularity, mirror symmetry & color axis. |
+| 18 | `search_optical_flow_camera_motion` | Search 3.58M+ scenes by Phase-2 Optical Flow Camera Motion DNA (pan, tilt, dolly_zoom, handheld_shake, tracking_dolly, static_locked) + AI camera vectors. |
+| 19 | `search_acoustic_atmosphere_envelope` | Search 3.58M+ scenes by Phase-2 Acoustic & Music Envelope (sub_bass_explosion, whisper_intimate, dead_silence_tension, percussive_action_pulse, orchestral_score_swell, ambient_drone). |
+| 20 | `search_3d_lighting_direction_rig` | Search 3.58M+ scenes by Phase-2 3D Lighting Angle (rim_backlight, side_split_right, side_split_left, rembrandt_45, top_overhead, frontal_butterfly) + generate Blender bpy & Unreal Lumen rigs. |
+| 21 | `query_24lang_cultural_idiom_graph` | Query the 24-Language Cultural Idiom & Transcreation Graph (non-literal cultural equivalents across 24 languages + LLM RLHF/DPO pairs + EdTech cards). |
+| 22 | `search_combined_motion_light_atmosphere` | Combined multi-telemetry search filtering camera motion, key-light angle, acoustic atmosphere & optional HEX color simultaneously. |
+| 23 | `search_24lang_idiom_scene_atlas` | Cross-align a dramatic phrase across 24 subtitle languages on real cinema scene timestamps (/v1/dialogue/idiom-atlas). |
+| 24 | `get_karanfil_corpus_stats` | Return live Karanfil Labs indexed visual frame, CIELAB cinematography & 24-language corpus statistics (/v1/cinematography/stats). |
+| 25 | `audit_ai_video_continuity_and_pse` | Run AI video continuity/camera-physics debugging and ITU-R BT.1702 / Harding broadcast epilepsy (PSE) safety check. |
+| 26 | `screen_human_dna_biovector` | Screen a human FASTA/nucleotide sequence in volatile RAM (zero disk retention) against 75,029 GRCh38 MANE & ClinVar reference loci. |
 | 27 | `audit_crispr_off_target_biovector` | Audit a 20-nt CRISPR guide RNA against 30,907 human exonic PAM guides and 768-d GRCh38 loci. |
-| 28 | `scan_soil_edna_agridna` | Scan agricultural soil/water 16S/ITS/Viral/Oomycete/Nematode eDNA against 125,110 NCBI reference taxa and gene |
-| 29 | `agridna_pathogen_atlas` | [AgriDNA #2] DNA Kodu Olmadan Ürün Bazlı Patojen, Zararlı ve Faydalı Bakteri Atlası (POST /v1/agridna/pathogen |
-| 30 | `astrovector_asteroid_mining_flyby` | [AstroVector #2] NASA JPL Dünya'ya Yaklaşan Asteroitler (Apophis 2029) & Platin/Metalik Göktaşı Madenciliği Mo |
-| 31 | `astrovector_earth_twin_radar` | [AstroVector #1] 6.476 Resmi NASA Ötegezegeni İçinde Dünya İkizi (ESI) & Sıvı Su Yaşanabilirlik Radarı (POST / |
-| 32 | `astrovector_exoplanet_star_atlas` | [AstroVector #3] Birleşik NASA Ötegezegen, JPL Göktaşı & Yıldız Spektrum Atlası (float32 • Zero-Hallucination) |
-| 33 | `biosphere_conservation_endemic_radar` | [BioSphere #2] IUCN Nesli Tehlikedeki Hayvanlar, Endemik Bitkiler & Zehirli Bitki/Mantar Radarı (POST /v1/bios |
-| 34 | `biosphere_marine_hazard_radar` | [BioSphere #1] WoRMS Deniz Canlıları, İstilacı Balon/Aslan Balığı Toksin & Koruma Radarı (POST /v1/biosphere/m |
-| 35 | `biosphere_species_atlas` | [BioSphere #3] 4.000+ Deniz, Hayvan & Kew/USDA Bitki Taksonomi Atlası (float32 • Zero-Hallucination) (POST /v1 |
-| 36 | `biovector_clinical_explorer` | [BioVector #3] DNA Kodu Olmadan Karyotip (47,XYY / 47,XXY / 45,X), Sendrom ve Klinik Gen Araştırma Motoru (POS |
-| 37 | `chemcore_element_atlas` | [ChemCore #1] 118 IUPAC Periyodik Element & Tam Hassasiyetli (float32) Özellik Atlası (POST /v1/chemcore/eleme |
-| 38 | `chemcore_openpharma_radar` | [OpenPharma #3] %100 Doğrulanmış FDA Açık İlaç Formülasyonu, Alerjen & İlaç Çarpışma Radarı (Zero-Hallucinatio |
-| 39 | `chemcore_reaction_simulator` | [ChemCore #2] Ne İle Ne Birleşirse Ne Olur? Deterministik Molekül & Zehirli Gaz Güvenlik Simülatörü (POST /v1/ |
-| 40 | `geovector_critical_tech_radar` | [GeoVector #2] USGS Kritik EV Batarya, Güneş Paneli, Yarı İletken & Stratejik Bor/Nadir Toprak Maden Radarı (P |
-| 41 | `geovector_field_identifier` | [GeoVector #1] Arazide Taş & Cevher Tanıma Motoru (Mohs Sertliği + Çizgi Rengi + Mıknatıslanma) (POST /v1/geov |
-| 42 | `geovector_mineral_atlas` | [GeoVector #3] 3.000+ Resmi IMA Dünya Minerali, Kimyasal Formül & Kristal Sistemi Atlası (float32) (POST /v1/g |
-| 43 | `infracore_infrastructure_atlas` | [InfraCore #3] 1.200+ İnşaat, Tünel, Ray, Asfalt, Boru, Kablo & Deprem Malzeme Atlası (Sub-5ms GIN + float32)  |
-| 44 | `infracore_mega_project_specifier` | [InfraCore #1] 10 Disiplinli Mega-Altyapı (Deniz Altı Tünel, YHT Ray, Otoyol/Köprü, Fiber, Su, Doğalgaz, Kanal |
-| 45 | `infracore_seismic_durability_calculator` | [InfraCore #2] Deterministik Barlow Boru Et Kalınlığı, Deniz Altı Tünel Basıncı & TBDY 2018 Deprem/Zemin Hesap |
-| 46 | `matvector_crystal_formula_atlas` | [MatVector #3] 10.000+ ABD Enerji Bakanlığı (DOE/LBNL) İnorganik Bileşik, Batarya & Perovskit DNA Atlası (floa |
-| 47 | `matvector_engineering_selector` | [MatVector #1] Yüksek Isı (300°C–3000°C), Kurşunsuz (RoHS), Düşük Maliyet & İletkenlik Mühendislik Malzeme Seç |
-| 48 | `matvector_superalloy_steel_radar` | [MatVector #2] Savunma, Havacılık & Otomotiv Süper Çelik / Alaşım Akma Dayanımı (MPa) & Metalik Cam Radarı (PO |
-| 49 | `purelabel_food_ecode_radar` | [PureLabel #2] Gıda E-Kodu, AB Yasaklı Katkı (E171), Çocuk Hiperaktivite Boyası & Vegan Radarı (POST /v1/purel |
-| 50 | `purelabel_inci_label_scanner` | [PureLabel #1] Şampuan, Krem, Güneş Koruyucu & Bebek Ürünü INCI Etiket Zehir/Hormon Bozucu/Sivilce Tarayıcı (0 |
-| 51 | `purelabel_ingredient_atlas` | [PureLabel #3] 23.000+ Resmi EU CosIng Kozmetik INCI & EFSA Katkı Maddesi Atlası (float32 • Zero-Hallucination |
-| 52 | `scholarcore_discipline_landmark_atlas` | [ScholarCore #3] 19-Department Seminal & Modern Breakthrough Literature Atlas (Sub-5ms GIN) (POST /v1/scholarc |
-| 53 | `scholarcore_doi_citation_auditor` | [ScholarCore #2] Zero-Hallucination Fake Citation / DOI Detector & Instant APA 7, IEEE, MLA 9 & BibTeX Formatt |
-| 54 | `scholarcore_semantic_paper_finder` | [ScholarCore #1] 19-Faculty Semantic Academic Paper & Legal Free Open-Access PDF Finder (Sub-5ms GIN + 768-d f |
+| 28 | `scan_soil_edna_agridna` | Scan agricultural soil/water 16S/ITS/Viral/Oomycete/Nematode eDNA against 125,110 NCBI reference taxa and generate precision bio-fertilizer prescription. |
+| 29 | `agridna_pathogen_atlas` | [AgriDNA #2] Sequence-Free Crop Pathogen, Pest & Beneficial Rhizosphere Microbiome Reference Atlas (POST /v1/agridna/pathogen-atlas) |
+| 30 | `astrovector_asteroid_mining_flyby` | [AstroVector #2] NASA JPL Near-Earth Asteroid Flybys (Apophis 2029) & Metallic/Platinum Asteroid Mining Radar (POST /v1/astrovector/asteroid-mining-flyby) |
+| 31 | `astrovector_earth_twin_radar` | [AstroVector #1] Earth Similarity Index (ESI) & Liquid-Water Habitability Radar Across 6,476 Official NASA Exoplanets (POST /v1/astrovector/earth-twin-radar) |
+| 32 | `astrovector_exoplanet_star_atlas` | [AstroVector #3] Unified NASA Exoplanet, JPL Asteroid & Stellar Spectrum Atlas (float32 • Zero-Hallucination) (POST /v1/astrovector/exoplanet-star-atlas) |
+| 33 | `biosphere_conservation_endemic_radar` | [BioSphere #2] IUCN Endangered Fauna, Endemic Flora & Toxic Plant/Fungi Risk Radar (POST /v1/biosphere/conservation-endemic-radar) |
+| 34 | `biosphere_marine_hazard_radar` | [BioSphere #1] WoRMS Marine Species, Invasive Pufferfish/Lionfish Neurotoxin & Conservation Radar (POST /v1/biosphere/marine-hazard-radar) |
+| 35 | `biosphere_species_atlas` | [BioSphere #3] 4,732+ Marine, Fauna & Kew/USDA Botanical Taxonomy Atlas (float32 • Zero-Hallucination) (POST /v1/biosphere/species-atlas) |
+| 36 | `biovector_clinical_explorer` | [BioVector #3] Sequence-Free Karyotype (47,XYY / 47,XXY / 45,X), Genetic Syndrome & Clinical Gene Explorer (POST /v1/biovector/clinical-explorer) |
+| 37 | `chemcore_element_atlas` | [ChemCore #1] All 118 IUPAC Periodic Elements & Full-Precision (float32) Atomic Property Atlas (POST /v1/chemcore/element-atlas) |
+| 38 | `chemcore_openpharma_radar` | [OpenPharma #3] 100% Verified FDA Drug Formulation, Excipient Allergen & CYP450 Interaction Radar (Zero-Hallucination) (POST /v1/chemcore/openpharma-radar) |
+| 39 | `chemcore_reaction_simulator` | [ChemCore #2] Deterministic Chemical Reaction, Incompatibility & Toxic-Gas Safety Simulator (POST /v1/chemcore/reaction-simulator) |
+| 40 | `geovector_critical_tech_radar` | [GeoVector #2] USGS Critical EV Battery, Solar, Semiconductor & Strategic Boron/Rare-Earth Ore Radar (POST /v1/geovector/critical-tech-radar) |
+| 41 | `geovector_field_identifier` | [GeoVector #1] Field Rock & Ore Identifier Engine (Mohs Hardness + Streak Color + Magnetism) (POST /v1/geovector/field-identifier) |
+| 42 | `geovector_mineral_atlas` | [GeoVector #3] 4,586+ Official IMA/RRUFF World Minerals, Chemical Formula & Crystal System Atlas (float32) (POST /v1/geovector/mineral-atlas) |
+| 43 | `infracore_infrastructure_atlas` | [InfraCore #3] 1,193+ Civil, Subsea Tunnel, High-Speed Rail, Asphalt, Pipeline, Cable & Seismic Spec Atlas (Sub-5ms GIN + float32) (POST /v1/infracore/infrastructure-atlas) |
+| 44 | `infracore_mega_project_specifier` | [InfraCore #1] 10-Discipline Mega-Infrastructure Specifier (Subsea Tunnel, High-Speed Rail, Bridge, Fiber, Water, Gas & Grid) (POST /v1/infracore/mega-project-specifier) |
+| 45 | `infracore_seismic_durability_calculator` | [InfraCore #2] Deterministic ASME B31.8 Barlow Pipe Wall, Subsea Hydrostatic Pressure & Eurocode 8 / TBDY 2018 Seismic Calculator (POST /v1/infracore/seismic-durability-calculator) |
+| 46 | `matvector_crystal_formula_atlas` | [MatVector #3] 11,425+ U.S. DOE / LBNL Materials Project Inorganic Crystal, Battery & Perovskite Atlas (float32) (POST /v1/matvector/crystal-formula-atlas) |
+| 47 | `matvector_engineering_selector` | [MatVector #1] High-Temperature (300°C–3000°C), RoHS Lead-Free, Bandgap & Conductivity Engineering Material Selector (POST /v1/matvector/engineering-selector) |
+| 48 | `matvector_superalloy_steel_radar` | [MatVector #2] Aerospace, Defense & Automotive Superalloy / Ultra-High-Strength Steel Yield (MPa) & Metallic Glass Radar (POST /v1/matvector/superalloy-steel-radar) |
+| 49 | `purelabel_food_ecode_radar` | [PureLabel #2] EFSA Food E-Code, EU-Banned Additive (E171), Pediatric Hyperactivity Dye & Vegan Safety Radar (POST /v1/purelabel/food-ecode-radar) |
+| 50 | `purelabel_inci_label_scanner` | [PureLabel #1] Cosmetic, Sunscreen & Baby Care INCI Ingredient Toxin, EU Annex II Ban, EDC & Comedogenic Scanner (0–100) (POST /v1/purelabel/inci-label-scanner) |
+| 51 | `purelabel_ingredient_atlas` | [PureLabel #3] 22,860+ Official EU CosIng Cosmetic INCI & EFSA Food Additive Atlas (Sub-5ms GIN + float32) (POST /v1/purelabel/ingredient-atlas) |
+| 52 | `scholarcore_discipline_landmark_atlas` | [ScholarCore #3] 19-Department Seminal & Modern Breakthrough Literature Atlas (Sub-5ms GIN) (POST /v1/scholarcore/discipline-landmark-atlas) |
+| 53 | `scholarcore_doi_citation_auditor` | [ScholarCore #2] Zero-Hallucination Fake Citation / DOI Detector & Instant APA 7, IEEE, MLA 9 & BibTeX Formatter (POST /v1/scholarcore/doi-citation-auditor) |
+| 54 | `scholarcore_semantic_paper_finder` | [ScholarCore #1] 19-Faculty Semantic Academic Paper & Legal Free Open-Access PDF Finder (Sub-5ms GIN + 768-d float32 + 260M+ OpenAlex CC0) (POST /v1/scholarcore/semantic-paper-finder) |
 
 - **OpenAPI / Swagger (73 Endpoints):** https://api.karanfillabs.com/docs
 - **AI Discovery:** https://karanfillabs.com/llms.txt
