@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "karanfillabs-mcp"
-version = "1.0.0"
-description = "Official MCP Server v1.0.0 for Karanfil Labs 11-Pillar, 73-Endpoint Scientific, Cinema & Academic Vector Ecosystem in 24 Languages."
+version = "1.1.0"
+description = "Official 58-Tool MCP Server v1.1.0 for Karanfil Labs 11-Pillar, 78-Endpoint Scientific, Cinema (102.7M+ Vectors) & Academic Ecosystem in 24 Languages."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

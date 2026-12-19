@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Official MCP Server v1.0.0 for Karanfil Labs 11-Pillar, 73-Endpoint Vector Platform (https://karanfillabs.com)."""
+"""Official MCP Server v1.1.0 for Karanfil Labs 11-Pillar, 78-Endpoint Vector Platform (https://karanfillabs.com)."""
 
 import mimetypes
 import os
@@ -1178,7 +1178,7 @@ def _api_json_post(endpoint_path: str, payload_dict: dict) -> dict:
     req = _ur.Request(
         base + endpoint_path,
         data=json.dumps(payload_dict).encode("utf-8"),
-        headers={"Content-Type": "application/json", "X-API-Key": k, "User-Agent": "karanfillabs-mcp/1.0.0"},
+        headers={"Content-Type": "application/json", "X-API-Key": k, "User-Agent": "karanfillabs-mcp/1.1.0"},
         method="POST",
     )
     with _ur.urlopen(req, timeout=30) as resp:
@@ -1580,6 +1580,60 @@ def scholarcore_semantic_paper_finder(query: str, discipline: str = 'all', only_
     }
     res = _api_json_post("/v1/scholarcore/semantic-paper-finder", {k: v for k, v in raw_p.items() if v is not None})
     return json.dumps(res, ensure_ascii=False, indent=2)
+
+
+# --- CINEMA ENGINES 30-33 (BATCH CONSENSUS, VIDEO-FREE SRT RESYNC, EAA AD WINDOWS, 9:16 REFRAME) ---
+@mcp.tool()
+def identify_clip_batch_sequence(
+    image_urls: list[str] | None = None,
+    demo_preset_tmdb_id: int = 1233413,
+    frame_interval_sec: float = 1.5,
+    top_k: int = 3,
+    lang: str = "en",
+) -> str:
+    """Identify a movie or series clip using 2 to 8 consecutive frame URLs via temporal consensus across 102.75M+ 768-d vectors."""
+    payload = {"frame_interval_sec": frame_interval_sec, "top_k": top_k, "lang": lang}
+    if image_urls:
+        payload["image_urls"] = image_urls[:8]
+    else:
+        payload["demo_preset_tmdb_id"] = demo_preset_tmdb_id
+    return json.dumps(_api_json_post("/v1/identify/batch-sequence", payload), ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def resync_shifted_subtitle_srt(
+    srt_content: str,
+    tmdb_id: int | None = None,
+    solve_fps_drift: bool = True,
+    lang: str = "en",
+) -> str:
+    """Auto-resynchronize shifted .SRT/.VTT subtitle timestamps and 23.976<->25 FPS drift against 3.28M+ dialogue vectors without video files."""
+    payload = {"srt_content": srt_content, "solve_fps_drift": solve_fps_drift, "lang": lang}
+    if tmdb_id:
+        payload["tmdb_id"] = int(tmdb_id)
+    return json.dumps(_api_json_post("/v1/dialogue/resync-srt", payload), ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def map_audio_description_ad_windows(
+    tmdb_id: int = 18,
+    min_gap_sec: float = 3.5,
+    narration_wpm: int = 145,
+    lang: str = "en",
+) -> str:
+    """Map European Accessibility Act (EAA) & FCC compliant Audio Description narration silence gaps, word budgets, and .SRT cues."""
+    return json.dumps(_api_json_post("/v1/compliance/ad-windows", {"tmdb_id": tmdb_id, "min_gap_sec": min_gap_sec, "narration_wpm": narration_wpm, "lang": lang}), ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def plan_vertical_shorts_reframe(
+    tmdb_id: int = 18,
+    target_aspect: str = "9:16",
+    clip_duration_sec: float = 24.0,
+    lang: str = "en",
+) -> str:
+    """Plan crop-safe 9:16 vertical Shorts/Reels/TikTok peak windows with symmetry/optical-flow tracking and ready FFmpeg commands."""
+    return json.dumps(_api_json_post("/v1/studio/vertical-reframe", {"tmdb_id": tmdb_id, "target_aspect": target_aspect, "clip_duration_sec": clip_duration_sec, "lang": lang}), ensure_ascii=False, indent=2)
 
 
 if __name__ == "__main__":

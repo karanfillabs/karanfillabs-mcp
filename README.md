@@ -1,26 +1,35 @@
-# Karanfil Labs Official MCP Server (`karanfillabs-mcp` v1.0.0)
+# Karanfil Labs Official MCP Server (`karanfillabs-mcp` v1.1.0)
 
-Official **54-Tool Model Context Protocol (MCP)** server for **[Karanfil Labs](https://karanfillabs.com)** — connecting Claude, Cursor, Windsurf, Cline, and autonomous AI agents to **11 Intelligence Pillars and 73 Live Endpoints** across **24 native languages**.
+Official **58-Tool Model Context Protocol (MCP)** server for **[Karanfil Labs](https://karanfillabs.com)** — connecting Claude Desktop, Claude Code, Cursor, Windsurf, Cline, and autonomous AI agents to **11 Deterministic & Vector Intelligence Pillars (78 Live Endpoints)** across **24 native languages**.
 
-## The 11 Intelligence Pillars (Single Unified API Key)
+## What's New in `v1.1.0`
+- **102.75M+ Cinema Visual Vectors & 5.49M+ Cinematography Scenes:** Expanded Phase-1/Phase-2 index coverage.
+- **4 New Post-Production & Accessibility Tools (Engines 30–33):**
+  - `identify_clip_batch_sequence` (`POST /v1/identify/batch-sequence`) — Multi-frame temporal consensus clip ID.
+  - `resync_shifted_subtitle_srt` (`POST /v1/dialogue/resync-srt`) — Video-free `.SRT` millisecond & PAL/NTSC FPS drift auto-resync.
+  - `map_audio_description_ad_windows` (`POST /v1/compliance/ad-windows`) — EAA / FCC Audio Description narration silence gaps & word budgets.
+  - `plan_vertical_shorts_reframe` (`POST /v1/studio/vertical-reframe`) — Crop-safe `9:16` Shorts/Reels symmetry & FFmpeg planner.
 
-| # | Pillar | Stage URL | Official Golden Data Provenance | Core Capabilities |
+## The 11 Intelligence Pillars (One Unified `X-API-Key`)
+
+| # | Pillar | Live Sandbox | Official Data Provenance | Core Capabilities |
 |---|---|---|---|---|
-| 01 | **Cinema & Neuro-Cinema (29 Engines)** | `https://karanfillabs.com/` | 97M+ Visual/Audio Vectors, TMDB, ITU-R BT.1702, SMPTE | Scene ID, CIELAB .cube LUT, .fcpxml, Foley, E&O, PSE |
-| 02 | **Karanfil BioVector** | `https://karanfillabs.com/#biovector` | NIH/NCBI GRCh38 MANE v1.5, ClinVar, ACMG, CPIC | 75,029 human loci, 30,907 CRISPR PAM audit, Karyotypes |
-| 03 | **Karanfil AgriDNA** | `https://karanfillabs.com/#agridna` | NIH/NCBI RefSeq Targeted Loci (125K+ barcodes) | Soil/water eDNA pathogen radar & crop NPK prescription |
-| 04 | **ChemCore & OpenPharma** | `https://karanfillabs.com/#chemcore` | IUPAC 118, NIH PubChem, U.S. FDA Orange Book | Reaction & toxic-gas simulator + 2,775+ FDA drug formulas |
-| 05 | **Karanfil GeoVector** | `https://karanfillabs.com/#geovector` | IMA / RRUFF (4,586+ minerals) & U.S. USGS | Field rock/ore ID (Mohs/streak) & EV battery/boron radar |
-| 06 | **Karanfil BioSphere** | `https://karanfillabs.com/#biosphere` | WoRMS Marine, NCBI Taxonomy, Kew Gardens & IUCN | 4,732+ marine/fauna/flora species, toxins & IUCN alerts |
-| 07 | **Karanfil AstroVector** | `https://karanfillabs.com/#astrovector` | NASA Exoplanet TAP (6,476) & NASA JPL SBDB | Earth-Twin ESI ranking, Apophis 2029 & 16 Psyche mining |
-| 08 | **Karanfil MatVector** | `https://karanfillabs.com/#matvector` | U.S. DOE / LBNL Materials Project (11,425+) | RoHS semiconductors, EV cathodes & >2,000 MPa alloys |
-| 09 | **Karanfil PureLabel** | `https://karanfillabs.com/#purelabel` | EU CosIng (22,282+ INCI) & EFSA (578 E-codes) | Cosmetic INCI & food E-code EU-ban, EDC & baby/acne score |
-| 10 | **Karanfil InfraCore** | `https://karanfillabs.com/#infracore` | Eurocode 8, TBDY 2018, ASME B31.8, API 5L, UIC60 | Subsea tunnels, 320 km/h rail, bridges & seismic specs |
-| 11 | **Karanfil ScholarCore** | `https://karanfillabs.com/#scholarcore` | OpenAlex CC0 (260M+ works, 19 faculties) + Crossref | Semantic papers, free OA PDFs, fake-DOI auditor & BibTeX |
+| 01 | **Cinema, Studio & Neuro-Cinema (33 Engines)** | `https://karanfillabs.com/` | 102.75M+ Visual, 5.49M+ Cinematography & 3.28M+ Dialogue Vectors | Multi-frame clip consensus, video-free .SRT resync, EAA/FCC AD gaps, 9:16 Shorts reframe, .cube LUT, .fcpxml, Harding PSE |
+| 02 | **Karanfil BioVector** | `https://karanfillabs.com/#biovector` | NIH/NCBI GRCh38 MANE v1.5, ClinVar, ACMG, CPIC | 75,029 human loci, 30,907 CRISPR PAM off-target audit & Karyotypes |
+| 03 | **Karanfil AgriDNA** | `https://karanfillabs.com/#agridna` | NIH/NCBI RefSeq Targeted Loci (125K+ barcodes) | Soil/water eDNA pathogen radar & precision crop NPK prescriptions |
+| 04 | **ChemCore & OpenPharma** | `https://karanfillabs.com/#chemcore` | IUPAC 118, NIH PubChem, U.S. FDA Orange Book | Deterministic toxic-gas reaction alerts & 2,775+ FDA drug formulas |
+| 05 | **Karanfil GeoVector** | `https://karanfillabs.com/#geovector` | IMA / RRUFF (4,586+ minerals) & U.S. USGS | Field rock/ore ID (Mohs/streak) & EV battery/boron critical radar |
+| 06 | **Karanfil BioSphere** | `https://karanfillabs.com/#biosphere` | WoRMS Marine, NCBI Taxonomy, Kew Gardens & IUCN | 4,732+ marine/fauna/flora species, neurotoxins & IUCN conservation |
+| 07 | **Karanfil AstroVector** | `https://karanfillabs.com/#astrovector` | NASA Exoplanet TAP (6,476) & NASA JPL SBDB | Earth-Twin ESI ranking, Apophis 2029 flyby & 16 Psyche mining math |
+| 08 | **Karanfil MatVector** | `https://karanfillabs.com/#matvector` | U.S. DOE / LBNL Materials Project (11,425+) | 9,517 RoHS lead-free crystals, EV cathodes & >2,000 MPa superalloys |
+| 09 | **Karanfil PureLabel** | `https://karanfillabs.com/#purelabel` | EU CosIng (22,282+ INCI) & EFSA (578 E-codes) | Sub-1ms GIN cosmetic INCI & food E-code EU-ban, EDC & safety scorer |
+| 10 | **Karanfil InfraCore** | `https://karanfillabs.com/#infracore` | Eurocode 8, TBDY 2018, ASME B31.8, API 5L, UIC60 | Subsea tunnels, 320 km/h rail, Barlow pipe wall & seismic specs |
+| 11 | **Karanfil ScholarCore** | `https://karanfillabs.com/#scholarcore` | OpenAlex CC0 (260M+ works, 19 faculties) + Crossref | Semantic papers, free Open-Access PDFs, fake-DOI auditor & BibTeX |
 
-## Quick Start
+## Quick Start (Claude Desktop / Cursor / Windsurf)
 
-Get 50 free API test credits at **https://karanfillabs.com/#portal** (or run 5 free daily guest scans in browser), then add:
+1. Grab your free API key (**50 instant credits**, no credit card) at **https://karanfillabs.com/#portal**.
+2. Add to `claude_desktop_config.json` or `.cursor/mcp.json`:
 
 ```json
 {
@@ -28,7 +37,7 @@ Get 50 free API test credits at **https://karanfillabs.com/#portal** (or run 5 f
     "karanfil-labs": {
       "command": "uvx",
       "args": [
-        "karanfillabs-mcp"
+        "karanfillabs-mcp@latest"
       ],
       "env": {
         "KARANFIL_API_KEY": "kl_live_your_api_key_here"
@@ -38,11 +47,14 @@ Get 50 free API test credits at **https://karanfillabs.com/#portal** (or run 5 f
 }
 ```
 
-Or install via PyPI: `pip install -U karanfillabs-mcp`
+Or install directly from PyPI:
+```bash
+pip install -U karanfillabs-mcp
+```
 
-## All 54 MCP Tools in `v1.0.0`
+## All 58 MCP Tools Included in `v1.1.0`
 
-| # | Tool | Description |
+| # | MCP Tool Name | Description |
 |---|---|---|
 | 1 | `identify_scene_from_image` | Identify a movie or TV series episode from a local video frame file path or direct image URL. |
 | 2 | `search_scenes_by_text` | Search millions of cinema and TV frames using an English natural-language scene description. |
@@ -98,7 +110,11 @@ Or install via PyPI: `pip install -U karanfillabs-mcp`
 | 52 | `scholarcore_discipline_landmark_atlas` | [ScholarCore #3] 19-Department Seminal & Modern Breakthrough Literature Atlas (Sub-5ms GIN) (POST /v1/scholarcore/discipline-landmark-atlas) |
 | 53 | `scholarcore_doi_citation_auditor` | [ScholarCore #2] Zero-Hallucination Fake Citation / DOI Detector & Instant APA 7, IEEE, MLA 9 & BibTeX Formatter (POST /v1/scholarcore/doi-citation-auditor) |
 | 54 | `scholarcore_semantic_paper_finder` | [ScholarCore #1] 19-Faculty Semantic Academic Paper & Legal Free Open-Access PDF Finder (Sub-5ms GIN + 768-d float32 + 260M+ OpenAlex CC0) (POST /v1/scholarcore/semantic-paper-finder) |
+| 55 | `identify_clip_batch_sequence` | Identify a movie or series clip using 2 to 8 consecutive frame URLs via temporal consensus across 102.75M+ 768-d vectors. |
+| 56 | `resync_shifted_subtitle_srt` | Auto-resynchronize shifted .SRT/.VTT subtitle timestamps and 23.976<->25 FPS drift against 3.28M+ dialogue vectors without video files. |
+| 57 | `map_audio_description_ad_windows` | Map European Accessibility Act (EAA) & FCC compliant Audio Description narration silence gaps, word budgets, and .SRT cues. |
+| 58 | `plan_vertical_shorts_reframe` | Plan crop-safe 9:16 vertical Shorts/Reels/TikTok peak windows with symmetry/optical-flow tracking and ready FFmpeg commands. |
 
-- **OpenAPI / Swagger (73 Endpoints):** https://api.karanfillabs.com/docs
-- **AI Discovery:** https://karanfillabs.com/llms.txt
-- **License:** MIT
+- **Interactive OpenAPI / Swagger (78 Endpoints):** https://api.karanfillabs.com/docs
+- **AI Agent Manifest:** https://karanfillabs.com/llms.txt
+- **License:** MIT © Karanfil Labs Yazılım ve Teknoloji A.Ş.
