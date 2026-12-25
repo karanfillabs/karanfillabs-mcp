@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "karanfillabs-mcp"
-version = "1.1.0"
-description = "Official 58-Tool MCP Server v1.1.0 for Karanfil Labs 11-Pillar, 78-Endpoint Scientific, Cinema (102.7M+ Vectors) & Academic Ecosystem in 24 Languages."
+version = "2.0.0"
+description = "Official 62-Tool MCP Server & Autonomous Multi-Agent Swarms v2.0.0 for Karanfil Labs 11-Pillar, 78-Endpoint Scientific, Cinema (102.7M+ Vectors) & Academic Ecosystem with Plain-Language A4 PDF Audit Reports in 24 Languages."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -13,10 +13,11 @@ requires-python = ">=3.10"
 authors = [
     { name = "Karanfil Labs", email = "info@karanfillabs.com" }
 ]
-keywords = ["mcp", "model-context-protocol", "karanfillabs", "cinematography", "lut-generator", "fcpxml", "blender-lighting", "copyright-clearance", "dubbing", "video-search"]
+keywords = ["mcp", "model-context-protocol", "streamable-http", "a2a", "agent-swarm", "karanfillabs", "cinematography", "scholarcore", "purelabel", "biovector", "lut-generator", "fcpxml", "copyright-clearance", "pdf-audit-report"]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
@@ -26,6 +27,9 @@ dependencies = ["mcp>=1.2.0,<2.0.0", "httpx>=0.27.0"]
 
 [project.urls]
 Homepage = "https://karanfillabs.com"
+AgentStudio = "https://karanfillabs.com/#agent-studio"
+RemoteMCP = "https://api.karanfillabs.com/mcp"
+A2AAgentCard = "https://karanfillabs.com/.well-known/agent.json"
 Documentation = "https://api.karanfillabs.com/docs"
 OpenAPI = "https://karanfillabs.com/openapi.json"
 Repository = "https://github.com/karanfillabs/karanfillabs-mcp"

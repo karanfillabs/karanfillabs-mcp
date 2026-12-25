@@ -1,35 +1,42 @@
-# Karanfil Labs Official MCP Server (`karanfillabs-mcp` v1.1.0)
+# Karanfil Labs Official MCP Server & Autonomous Swarms (`karanfillabs-mcp` v2.0.0)
 
-Official **58-Tool Model Context Protocol (MCP)** server for **[Karanfil Labs](https://karanfillabs.com)** — connecting Claude Desktop, Claude Code, Cursor, Windsurf, Cline, and autonomous AI agents to **11 Deterministic & Vector Intelligence Pillars (78 Live Endpoints)** across **24 native languages**.
+Official **62-Tool Local Stdio MCP + 72-Tool Remote Streamable HTTP MCP** server for **[Karanfil Labs](https://karanfillabs.com)** — connecting Claude Desktop, Claude Code, Cursor, Windsurf, Cline, and A2A v1.0 enterprise agents to **11 Deterministic & Vector Intelligence Pillars, 3 Autonomous Multi-Agent Swarms, and Plain-Language A4 PDF Audit Reports** across **24 native languages**.
 
-## What's New in `v1.1.0`
-- **102.75M+ Cinema Visual Vectors & 5.49M+ Cinematography Scenes:** Expanded Phase-1/Phase-2 index coverage.
-- **4 New Post-Production & Accessibility Tools (Engines 30–33):**
-  - `identify_clip_batch_sequence` (`POST /v1/identify/batch-sequence`) — Multi-frame temporal consensus clip ID.
-  - `resync_shifted_subtitle_srt` (`POST /v1/dialogue/resync-srt`) — Video-free `.SRT` millisecond & PAL/NTSC FPS drift auto-resync.
-  - `map_audio_description_ad_windows` (`POST /v1/compliance/ad-windows`) — EAA / FCC Audio Description narration silence gaps & word budgets.
-  - `plan_vertical_shorts_reframe` (`POST /v1/studio/vertical-reframe`) — Crop-safe `9:16` Shorts/Reels symmetry & FFmpeg planner.
+- **Zero External Data Egress & Volatile-RAM Privacy:** Temporary frames, scripts, and sequences are processed in isolated RAM and overwritten (`0x00`) immediately after completion.
+- **No-Code Web Agent Studio (5 Free Guest Runs/Day, 50 Free Account Credits):** https://karanfillabs.com/#agent-studio
 
-## The 11 Intelligence Pillars (One Unified `X-API-Key`)
+## What's New in `v2.0.0`
+- **3 Autonomous Multi-Agent Swarms (Plain-Language Scorecards + Actionable Advice):**
+  - `run_cinema_audit_swarm` — Parallel 3-engine Cinema, Script & Broadcast Compliance Swarm (E&O visual originality, 35mm `.cube` LUT, ITU-R BT.1702 PSE flash safety, `.fcpxml`/`.edl` timeline & viewer excitement/eye-comfort forecast).
+  - `run_academic_audit_swarm` — Parallel ScholarCore Academic Swarm across Crossref & OpenAlex (260M+ works) catching AI-hallucinated fake DOIs, unlocking legal Open-Access PDFs, and exporting APA 7 / IEEE / MLA 9 / BibTeX.
+  - `run_label_chemical_swarm` — Parallel PureLabel & ChemCore Consumer Safety Swarm across EU CosIng INCI, EFSA E-codes, and FDA/WHO OpenPharma registries.
+- **Official A4 PDF Audit Report Exporter (`export_audit_report_pdf`):** Saves branded, plain-language A4 PDF audit certificates (`%PDF-1.4`) with executive summary bullets and step-by-step recommendations.
+- **Zero-Install Remote Streamable HTTP MCP (`2025-06-18`) & A2A v1.0:** Direct cloud connection at `https://api.karanfillabs.com/mcp` plus Linux Foundation A2A v1.0 discovery at `https://karanfillabs.com/.well-known/agent.json`.
+- **Enhanced Director Style Fingerprint:** Improved `camera_and_color_signature` symmetry and palette provenance parsing.
 
-| # | Pillar | Live Sandbox | Official Data Provenance | Core Capabilities |
-|---|---|---|---|---|
-| 01 | **Cinema, Studio & Neuro-Cinema (33 Engines)** | `https://karanfillabs.com/` | 102.75M+ Visual, 5.49M+ Cinematography & 3.28M+ Dialogue Vectors | Multi-frame clip consensus, video-free .SRT resync, EAA/FCC AD gaps, 9:16 Shorts reframe, .cube LUT, .fcpxml, Harding PSE |
-| 02 | **Karanfil BioVector** | `https://karanfillabs.com/#biovector` | NIH/NCBI GRCh38 MANE v1.5, ClinVar, ACMG, CPIC | 75,029 human loci, 30,907 CRISPR PAM off-target audit & Karyotypes |
-| 03 | **Karanfil AgriDNA** | `https://karanfillabs.com/#agridna` | NIH/NCBI RefSeq Targeted Loci (125K+ barcodes) | Soil/water eDNA pathogen radar & precision crop NPK prescriptions |
-| 04 | **ChemCore & OpenPharma** | `https://karanfillabs.com/#chemcore` | IUPAC 118, NIH PubChem, U.S. FDA Orange Book | Deterministic toxic-gas reaction alerts & 2,775+ FDA drug formulas |
-| 05 | **Karanfil GeoVector** | `https://karanfillabs.com/#geovector` | IMA / RRUFF (4,586+ minerals) & U.S. USGS | Field rock/ore ID (Mohs/streak) & EV battery/boron critical radar |
-| 06 | **Karanfil BioSphere** | `https://karanfillabs.com/#biosphere` | WoRMS Marine, NCBI Taxonomy, Kew Gardens & IUCN | 4,732+ marine/fauna/flora species, neurotoxins & IUCN conservation |
-| 07 | **Karanfil AstroVector** | `https://karanfillabs.com/#astrovector` | NASA Exoplanet TAP (6,476) & NASA JPL SBDB | Earth-Twin ESI ranking, Apophis 2029 flyby & 16 Psyche mining math |
-| 08 | **Karanfil MatVector** | `https://karanfillabs.com/#matvector` | U.S. DOE / LBNL Materials Project (11,425+) | 9,517 RoHS lead-free crystals, EV cathodes & >2,000 MPa superalloys |
-| 09 | **Karanfil PureLabel** | `https://karanfillabs.com/#purelabel` | EU CosIng (22,282+ INCI) & EFSA (578 E-codes) | Sub-1ms GIN cosmetic INCI & food E-code EU-ban, EDC & safety scorer |
-| 10 | **Karanfil InfraCore** | `https://karanfillabs.com/#infracore` | Eurocode 8, TBDY 2018, ASME B31.8, API 5L, UIC60 | Subsea tunnels, 320 km/h rail, Barlow pipe wall & seismic specs |
-| 11 | **Karanfil ScholarCore** | `https://karanfillabs.com/#scholarcore` | OpenAlex CC0 (260M+ works, 19 faculties) + Crossref | Semantic papers, free Open-Access PDFs, fake-DOI auditor & BibTeX |
+## 3 Ways to Connect (One Unified `X-API-Key`)
 
-## Quick Start (Claude Desktop / Cursor / Windsurf)
+Create a free account at **https://karanfillabs.com/#portal** (**50 instant credits**, no credit card required).
 
-1. Grab your free API key (**50 instant credits**, no credit card) at **https://karanfillabs.com/#portal**.
-2. Add to `claude_desktop_config.json` or `.cursor/mcp.json`:
+### Option A — Zero-Install Remote Streamable HTTP MCP (Cloud)
+Connect any Streamable-HTTP compatible MCP client directly without installing Python locally:
+
+```json
+{
+  "mcpServers": {
+    "karanfil-labs-remote": {
+      "type": "streamable-http",
+      "url": "https://api.karanfillabs.com/mcp",
+      "headers": {
+        "X-API-Key": "kl_live_your_api_key_here"
+      }
+    }
+  }
+}
+```
+
+### Option B — Local PyPI / `uvx` Stdio MCP (Includes Local Image Upload & Local PDF Export)
+Add to `claude_desktop_config.json` or `.cursor/mcp.json`:
 
 ```json
 {
@@ -47,12 +54,32 @@ Official **58-Tool Model Context Protocol (MCP)** server for **[Karanfil Labs](h
 }
 ```
 
-Or install directly from PyPI:
+Or install via `pip`:
 ```bash
 pip install -U karanfillabs-mcp
 ```
 
-## All 58 MCP Tools Included in `v1.1.0`
+### Option C — No-Code Web Agent Studio & A2A v1.0
+- **Browser Agent Studio (24 Languages):** https://karanfillabs.com/#agent-studio
+- **A2A v1.0 Agent Card:** https://karanfillabs.com/.well-known/agent.json (`POST https://api.karanfillabs.com/v2/a2a`)
+
+## The 11 Intelligence Pillars
+
+| # | Pillar | Live Sandbox | Official Data Provenance | Core Capabilities |
+|---|---|---|---|---|
+| 01 | **Cinema, Studio & Neuro-Cinema (33 Engines)** | `https://karanfillabs.com/` | 102.75M+ Visual, 5.49M+ Cinematography & 3.28M+ Dialogue Vectors | Multi-frame clip ID, .SRT resync, EAA/FCC AD gaps, 9:16 Shorts reframe, .cube LUT, .fcpxml, ITU-R PSE |
+| 02 | **Karanfil BioVector** | `https://karanfillabs.com/#biovector` | NIH/NCBI GRCh38 MANE v1.5, ClinVar, ACMG, CPIC | 75,029 human loci, 30,907 CRISPR PAM off-target audit & Karyotypes |
+| 03 | **Karanfil AgriDNA** | `https://karanfillabs.com/#agridna` | NIH/NCBI RefSeq Targeted Loci (125K+ barcodes) | Soil/water eDNA pathogen radar & precision crop NPK prescriptions |
+| 04 | **ChemCore & OpenPharma** | `https://karanfillabs.com/#chemcore` | IUPAC 118, NIH PubChem, U.S. FDA Orange Book | Deterministic toxic-gas reaction alerts & 2,775+ FDA drug formulas |
+| 05 | **Karanfil GeoVector** | `https://karanfillabs.com/#geovector` | IMA / RRUFF (4,586+ minerals) & U.S. USGS | Field rock/ore ID (Mohs/streak) & EV battery/boron critical radar |
+| 06 | **Karanfil BioSphere** | `https://karanfillabs.com/#biosphere` | WoRMS Marine, NCBI Taxonomy, Kew Gardens & IUCN | 4,732+ marine/fauna/flora species, neurotoxins & IUCN conservation |
+| 07 | **Karanfil AstroVector** | `https://karanfillabs.com/#astrovector` | NASA Exoplanet TAP (6,476) & NASA JPL SBDB | Earth-Twin ESI ranking, Apophis 2029 flyby & 16 Psyche mining math |
+| 08 | **Karanfil MatVector** | `https://karanfillabs.com/#matvector` | U.S. DOE / LBNL Materials Project (11,425+) | 9,517 RoHS lead-free crystals, EV cathodes & >2,000 MPa superalloys |
+| 09 | **Karanfil PureLabel** | `https://karanfillabs.com/#purelabel` | EU CosIng (22,282+ INCI) & EFSA (578 E-codes) | Sub-1ms GIN cosmetic INCI & food E-code EU-ban, EDC & safety scorer |
+| 10 | **Karanfil InfraCore** | `https://karanfillabs.com/#infracore` | Eurocode 8, TBDY 2018, ASME B31.8, API 5L, UIC60 | Subsea tunnels, 320 km/h rail, Barlow pipe wall & seismic specs |
+| 11 | **Karanfil ScholarCore** | `https://karanfillabs.com/#scholarcore` | OpenAlex CC0 (260M+ works, 19 faculties) + Crossref | Semantic papers, free Open-Access PDFs, fake-DOI auditor & BibTeX |
+
+## All 62 Local MCP Tools Included in `v2.0.0`
 
 | # | MCP Tool Name | Description |
 |---|---|---|
@@ -114,7 +141,12 @@ pip install -U karanfillabs-mcp
 | 56 | `resync_shifted_subtitle_srt` | Auto-resynchronize shifted .SRT/.VTT subtitle timestamps and 23.976<->25 FPS drift against 3.28M+ dialogue vectors without video files. |
 | 57 | `map_audio_description_ad_windows` | Map European Accessibility Act (EAA) & FCC compliant Audio Description narration silence gaps, word budgets, and .SRT cues. |
 | 58 | `plan_vertical_shorts_reframe` | Plan crop-safe 9:16 vertical Shorts/Reels/TikTok peak windows with symmetry/optical-flow tracking and ready FFmpeg commands. |
+| 59 | `run_cinema_audit_swarm` | Run the 3-engine Autonomous Cinema, Script & Broadcast Compliance Swarm (plain-language scorecard, action advice, E&O copyright check, 35mm LUT, ITU-R PSE flash safety, FCPXML shotlist & viewer excitement/eye-comfort forecast). |
+| 60 | `run_academic_audit_swarm` | Run the Autonomous ScholarCore Academic Citation & Anti-Hallucination Swarm across Crossref & OpenAlex (260M+ works) to verify DOIs, catch fake AI-invented citations, find free Open-Access PDFs, and format APA 7 / IEEE / MLA 9 / BibTeX. |
+| 61 | `run_label_chemical_swarm` | Run the 3-engine Autonomous PureLabel & ChemCore Safety Swarm across EU CosIng INCI cosmetics, EFSA food E-codes, and FDA/WHO OpenPharma registries with plain-language scores and action advice. |
+| 62 | `export_audit_report_pdf` | Generate and save an official, plain-language Karanfil Labs A4 PDF Audit Report (%PDF-1.4) for an existing volatile-RAM mission_id or by running a new swarm audit. |
 
-- **Interactive OpenAPI / Swagger (78 Endpoints):** https://api.karanfillabs.com/docs
-- **AI Agent Manifest:** https://karanfillabs.com/llms.txt
+- **Interactive OpenAPI / Swagger:** https://api.karanfillabs.com/docs
+- **MCP Server Card:** https://karanfillabs.com/.well-known/mcp/server-card.json
+- **AI Discovery (`llms.txt`):** https://karanfillabs.com/llms.txt
 - **License:** MIT © Karanfil Labs Yazılım ve Teknoloji A.Ş.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Official MCP Server v1.1.0 for Karanfil Labs 11-Pillar, 78-Endpoint Vector Platform (https://karanfillabs.com)."""
+"""Official MCP Server v2.0.0 for Karanfil Labs 11-Pillar, 78-Endpoint & Autonomous Agent Swarm Platform (https://karanfillabs.com)."""
 
 import mimetypes
 import os
@@ -755,11 +755,15 @@ def extract_director_style_fingerprint(
     d = resp.json()
     pr = d.get("production") or {}
     ed = d.get("editing_and_rhythm_dna") or {}
+    sig = d.get("camera_and_color_signature") or {}
     ai = d.get("ai_cinematography_prompts") or {}
+    sym_val = sig.get("mean_symmetry_score", ed.get("mean_symmetry"))
+    pal_val = sig.get("signature_palette_hex", d.get("signature_palette_hex"))
+    src_mode = d.get("analysis_source") or ("frame_indexed_dna" if pal_val else "catalog_fallback_default")
     return (
-        f"Title: {pr.get('title')} ({pr.get('year')}) | Format: {pr.get('format_standard')}\n"
-        f"Editing ASL: {ed.get('estimated_asl_sec')}s ({ed.get('pacing_classification')}) | Symmetry: {ed.get('mean_symmetry')}\n"
-        f"Signature Palette: {d.get('signature_palette_hex')}\n"
+        f"Title: {pr.get('title')} ({pr.get('year')}) | Format: {pr.get('format_standard')} | Source: {src_mode}\n"
+        f"Editing ASL: {ed.get('estimated_asl_sec')}s ({ed.get('pacing_classification')}) | Symmetry: {sym_val}\n"
+        f"Signature Palette: {pal_val}\n"
         f"Master AI Prompt ({target_ai_model}):\n{ai.get('model_ready_prompt')}"
     )
 
@@ -1178,7 +1182,7 @@ def _api_json_post(endpoint_path: str, payload_dict: dict) -> dict:
     req = _ur.Request(
         base + endpoint_path,
         data=json.dumps(payload_dict).encode("utf-8"),
-        headers={"Content-Type": "application/json", "X-API-Key": k, "User-Agent": "karanfillabs-mcp/1.1.0"},
+        headers={"Content-Type": "application/json", "X-API-Key": k, "User-Agent": "karanfillabs-mcp/2.0.0"},
         method="POST",
     )
     with _ur.urlopen(req, timeout=30) as resp:
@@ -1635,6 +1639,223 @@ def plan_vertical_shorts_reframe(
     """Plan crop-safe 9:16 vertical Shorts/Reels/TikTok peak windows with symmetry/optical-flow tracking and ready FFmpeg commands."""
     return json.dumps(_api_json_post("/v1/studio/vertical-reframe", {"tmdb_id": tmdb_id, "target_aspect": target_aspect, "clip_duration_sec": clip_duration_sec, "lang": lang}), ensure_ascii=False, indent=2)
 
+
+# --- PHASE 13: AUTONOMOUS MULTI-AGENT SWARMS & OFFICIAL A4 PDF AUDIT REPORTS (v2.0.0) ---
+def _execute_v2_swarm_mission(
+    mission_type: str,
+    input_text: str = "",
+    lang: str = "en",
+    target_profile: str = "general_adult",
+    image_source: Optional[str] = None,
+) -> dict:
+    import json as _json
+    import time as _time
+
+    api_key = _get_api_key()
+    headers = {"X-API-Key": api_key, "User-Agent": "karanfillabs-mcp/2.0.0"}
+    form_data = {
+        "mission_type": mission_type,
+        "input_text": (input_text or "").strip(),
+        "lang": (lang or "en").strip(),
+        "target_profile": (target_profile or "general_adult").strip(),
+    }
+
+    files_payload = None
+    if image_source and image_source.strip():
+        src = image_source.strip()
+        if src.startswith(("http://", "https://")):
+            with httpx.Client(timeout=25.0, follow_redirects=True) as dl:
+                r_img = dl.get(src)
+                r_img.raise_for_status()
+                raw_bytes = r_img.content
+                fname = Path(urlparse(src).path).name or "frame.jpg"
+                mime = r_img.headers.get("content-type", "").split(";")[0].strip() or "image/jpeg"
+        else:
+            fp = Path(src).expanduser().resolve()
+            if not fp.is_file():
+                raise ValueError(f"Image file not found at '{fp}'.")
+            raw_bytes = fp.read_bytes()
+            fname = fp.name
+            mime = mimetypes.guess_type(fname)[0] or "image/jpeg"
+        if len(raw_bytes) > 15 * 1024 * 1024:
+            raise ValueError("Image exceeds 15 MB volatile-RAM limit.")
+        files_payload = {"file": (fname, raw_bytes, mime)}
+
+    with httpx.Client(timeout=60.0) as client:
+        if files_payload:
+            r_create = client.post(f"{API_BASE}/v2/missions", data=form_data, files=files_payload, headers=headers)
+        else:
+            r_create = client.post(f"{API_BASE}/v2/missions", data=form_data, headers=headers)
+        if r_create.status_code >= 400:
+            try:
+                detail = r_create.json().get("detail", r_create.text[:220])
+            except Exception:
+                detail = r_create.text[:220]
+            raise ValueError(f"Swarm mission error (HTTP {r_create.status_code}): {detail}")
+
+        created = r_create.json()
+        mid = created["mission_id"]
+
+        t0 = _time.perf_counter()
+        final_payload = None
+        with client.stream(
+            "GET",
+            f"{API_BASE}/v2/missions/{mid}/stream",
+            headers={**headers, "Accept": "text/event-stream"},
+        ) as stream_resp:
+            event_type = ""
+            data_lines = []
+            for raw_line in stream_resp.iter_lines():
+                line = raw_line.strip()
+                if not line:
+                    if data_lines:
+                        parsed = _json.loads("\n".join(data_lines))
+                        if event_type == "report_ready":
+                            final_payload = parsed
+                            break
+                        if event_type == "mission_error":
+                            raise ValueError(parsed.get("detail") or "Swarm execution failed.")
+                    event_type = ""
+                    data_lines = []
+                elif line.startswith("event:"):
+                    event_type = line[6:].strip()
+                elif line.startswith("data:"):
+                    data_lines.append(line[5:].strip())
+
+        elapsed_s = round(_time.perf_counter() - t0, 2)
+        if final_payload and final_payload.get("report"):
+            return {
+                "ok": True,
+                "mission_id": mid,
+                "elapsed_sec": final_payload.get("total_sec") or elapsed_s,
+                "credits_used": final_payload.get("credits_final"),
+                "remaining_quota": final_payload.get("remaining_quota"),
+                "volatile_ram_zero_retention": True,
+                "report": final_payload["report"],
+            }
+
+        r_stat = client.get(f"{API_BASE}/v2/missions/{mid}", headers=headers)
+        r_stat.raise_for_status()
+        st_data = r_stat.json()
+        return {
+            "ok": st_data.get("status") == "completed",
+            "mission_id": mid,
+            "elapsed_sec": elapsed_s,
+            "volatile_ram_zero_retention": True,
+            "report": st_data.get("report") or {},
+        }
+
+
+@mcp.tool()
+def run_cinema_audit_swarm(
+    script_or_scene_text: str = "",
+    image_source: Optional[str] = None,
+    lang: str = "en",
+) -> str:
+    """Run the 3-engine Autonomous Cinema, Script & Broadcast Compliance Swarm (plain-language scorecard, action advice, E&O copyright check, 35mm LUT, ITU-R PSE flash safety, FCPXML shotlist & viewer excitement/eye-comfort forecast).
+
+    Args:
+        script_or_scene_text: Screenplay scene or shot description (optional if image_source is provided).
+        image_source: Optional local PNG/JPG/WEBP frame path or image URL for volatile-RAM visual audit.
+        lang: 24-language ISO response code (e.g. 'en', 'tr', 'de', 'ja', 'fr', 'es', 'ar').
+    """
+    import json as _json
+    if not (script_or_scene_text or "").strip() and not (image_source or "").strip():
+        return "Error: Provide either script_or_scene_text or image_source."
+    res = _execute_v2_swarm_mission("cinema-audit", input_text=script_or_scene_text, lang=lang, image_source=image_source)
+    return _json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def run_academic_audit_swarm(
+    citation_or_text: str,
+    lang: str = "en",
+) -> str:
+    """Run the Autonomous ScholarCore Academic Citation & Anti-Hallucination Swarm across Crossref & OpenAlex (260M+ works) to verify DOIs, catch fake AI-invented citations, find free Open-Access PDFs, and format APA 7 / IEEE / MLA 9 / BibTeX.
+
+    Args:
+        citation_or_text: DOI number, bibliography line, or research claim to audit.
+        lang: 24-language ISO response code (default 'en').
+    """
+    import json as _json
+    res = _execute_v2_swarm_mission("academic-audit", input_text=citation_or_text, lang=lang)
+    return _json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def run_label_chemical_swarm(
+    ingredients_text: str,
+    target_profile: str = "general_adult",
+    lang: str = "en",
+) -> str:
+    """Run the 3-engine Autonomous PureLabel & ChemCore Safety Swarm across EU CosIng INCI cosmetics, EFSA food E-codes, and FDA/WHO OpenPharma registries with plain-language scores and action advice.
+
+    Args:
+        ingredients_text: Comma-separated cosmetic INCI ingredients, food E-codes, or active compound.
+        target_profile: Consumer profile ('general_adult', 'baby_and_pregnancy', or 'acne_prone_skin').
+        lang: 24-language ISO response code (default 'en').
+    """
+    import json as _json
+    res = _execute_v2_swarm_mission(
+        "label-chemical-audit",
+        input_text=ingredients_text,
+        lang=lang,
+        target_profile=target_profile,
+    )
+    return _json.dumps(res, ensure_ascii=False, indent=2)
+
+
+@mcp.tool()
+def export_audit_report_pdf(
+    output_pdf_path: str,
+    mission_id: str = "",
+    input_text: str = "",
+    mission_type: str = "cinema-audit",
+    lang: str = "en",
+) -> str:
+    """Generate and save an official, plain-language Karanfil Labs A4 PDF Audit Report (%PDF-1.4) for an existing volatile-RAM mission_id or by running a new swarm audit.
+
+    Args:
+        output_pdf_path: Local file path where the A4 PDF report will be saved (e.g. './audit_report.pdf').
+        mission_id: Existing mission_id (klm_...) from a recent swarm run, or leave blank to run input_text first.
+        input_text: Scene text, DOI/citation, or product ingredient list if mission_id is not provided.
+        mission_type: 'cinema-audit', 'academic-audit', or 'label-chemical-audit' when running from input_text.
+        lang: Report language ('tr' or 'en', default 'en').
+    """
+    api_key = _get_api_key()
+    headers = {"X-API-Key": api_key, "User-Agent": "karanfillabs-mcp/2.0.0"}
+    out_file = Path(output_pdf_path).expanduser().resolve()
+    out_file.parent.mkdir(parents=True, exist_ok=True)
+
+    mid = (mission_id or "").strip()
+    rep_obj = None
+    elapsed = 0.0
+
+    if not mid:
+        if not (input_text or "").strip():
+            return "Error: Provide either an active mission_id or input_text to audit."
+        ran = _execute_v2_swarm_mission(mission_type, input_text=input_text, lang=lang)
+        mid = ran["mission_id"]
+        rep_obj = ran.get("report")
+        elapsed = float(ran.get("elapsed_sec") or 0.0)
+
+    with httpx.Client(timeout=35.0) as client:
+        if rep_obj:
+            r_pdf = client.post(
+                f"{API_BASE}/v2/report/pdf",
+                json={"mission_id": mid, "lang": lang, "total_sec": elapsed, "report": rep_obj},
+                headers={**headers, "Content-Type": "application/json"},
+            )
+        else:
+            r_pdf = client.get(f"{API_BASE}/v2/missions/{mid}/report.pdf", params={"lang": lang}, headers=headers)
+
+        if r_pdf.status_code >= 400:
+            return f"Error generating A4 PDF report (HTTP {r_pdf.status_code}): {r_pdf.text[:200]}"
+        pdf_bytes = r_pdf.content
+
+    out_file.write_bytes(pdf_bytes)
+    return f"Official A4 PDF Audit Report saved to '{out_file}' ({len(pdf_bytes):,} bytes, mission_id={mid})."
+# --- END PHASE 13 SWARMS ---
 
 if __name__ == "__main__":
     main()
